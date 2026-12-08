@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1,T5]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=2.2cm, bottom=2.2cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{royal}{RGB}{38, 48, 168}
+\definecolor{brightemerald}{RGB}{0, 153, 102}
+\definecolor{crimsonred}{RGB}{188, 0, 0}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=royal,
+    urlcolor=royal
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{itemsep=2pt, topsep=3pt, leftmargin=1.5em}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{royal} QUY TẮC TRÌNH BÀY SLIDE BÁO CÁO / BẢO VỆ ĐỒ ÁN (UIT)}\\[0.2cm]
+  {\large\color{brightemerald}\bfseries Đặc tả Hình thức (Visual) \& Nội dung (Content) cho LaTeX Beamer 16:9}
+\end{center}
+\noindent\rule{\textwidth}{1.5pt}
+
+Tài liệu này tổng hợp đầy đủ các quy chuẩn bắt buộc khi thiết kế bộ slide thuyết trình bảo vệ đồ án hoặc khóa luận tốt nghiệp bằng LaTeX Beamer, đồng bộ với quy chuẩn báo cáo chính (\texttt{main.pdf}) và tự động áp dụng bởi Antigravity IDE thông qua \texttt{GEMINI.md} cùng các skill có sẵn trong \texttt{.agents/skills/}.
+
+\section*{\color{royal} PHẦN A. QUY TẮC HÌNH THỨC (VISUAL \& LAYOUT)}
+
+\subsection*{1. Thông số kỹ thuật \& Font chữ}
+\begin{itemize}
+  \item \textbf{Khổ khung:} Màn hình rộng \texttt{16:9} (\texttt{\textbackslash documentclass[aspectratio=169,10pt]\{beamer\}}).
+  \item \textbf{Mã hóa tiếng Việt:} Dùng \texttt{[utf8]\{inputenc\}}, \texttt{[T1,T5]\{fontenc\}} kết hợp font không chân \texttt{helvet} để hiển thị sắc nét dấu tiếng Việt khi biên dịch bằng \texttt{pdflatex}.
+  \item \textbf{Chuỗi biên dịch chuẩn:} Chạy \textbf{3 lượt} \texttt{pdflatex -interaction=nonstopmode slides.tex} để thư viện \texttt{tcolorbox} cân bằng chiều cao đồng đều cho các khối song song và cập nhật chính xác tổng số trang ở chân trang (\texttt{N / Total}).
+\end{itemize}
+
+\subsection*{2. Bảng màu sáng chuẩn (Bright Academic Palette)}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Mã màu RGB / Hex} & \textbf{Mục đích sử dụng} \\
+\midrule
+Nền slide (\texttt{background}) & \texttt{\#FFFFFF} & Nền trắng sáng, độ tương phản cao trên máy chiếu \\
+Thanh tiêu đề (\texttt{royal}) & \texttt{\#2630A8} & Thanh tiêu đề trên cùng, trang bìa, tiêu đề chuyển mục \\
+Dải phân cách (\texttt{brightemerald}) & \texttt{\#009966} & Đường phân cách bìa/cảm ơn, gạch chân trang chuyển mục \\
+Khối chính (\texttt{deepindigo}) & \texttt{\#1D2282} / \texttt{\#EEF0F8} & Kiến trúc, đề xuất, thông tin nền tảng \\
+Khối tích cực (\texttt{mintgreen}) & \texttt{\#007838} / \texttt{\#EAF4EE} & Kết quả vượt trội, ưu điểm, hướng phát triển \\
+Khối cảnh báo (\texttt{crimsonred}) & \texttt{\#BC0000} / \texttt{\#FAEEEE} & Hạn chế, rào cản, lỗi bỏ sót \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{3. Bố cục Trang bìa, Trang chuyển mục \& Cân bằng kích thước khối}
+\begin{itemize}
+  \item \textbf{Trang bìa \& Trang cảm ơn:} Chia 2 tầng: nửa trên (56\%--58\%) nền xanh \texttt{royal} có watermark đồ thị và dải phân cách \texttt{brightemerald}; nửa dưới nền trắng chia rõ cột \texttt{NHÓM SINH VIÊN THỰC HIỆN} và \texttt{GIẢNG VIÊN HƯỚNG DẪN}.
+  \item \textbf{Trang chuyển mục (\texttt{\textbackslash AtBeginSection}):} Chữ cỡ lớn \texttt{\textbackslash Huge\textbackslash bfseries} màu sáng rõ \texttt{royal} (\texttt{\#2630A8}), kèm thanh gạch chân \texttt{brightemerald}; tuyệt đối không dùng màu xám mờ.
+  \item \textbf{Kích thước ô bằng nhau (\texttt{Equal Height}):} Khi đặt 2 hoặc 4 khối song song, bắt buộc dùng \texttt{tcolorbox} (\texttt{indigocard}, \texttt{mintcard}, \texttt{redcard}) kèm thuộc tính \texttt{equal height group=<tên\_nhóm>} để mọi ô trong cùng hàng có chiều cao bằng nhau tuyệt đối.
+  \item \textbf{Chống tràn \& đè chữ:} Mọi nhãn ghi chú trong sơ đồ TikZ phải khai báo \texttt{text width} và \texttt{align=center}; bảng nhiều cột điều chỉnh \texttt{\textbackslash tabcolsep} hoặc bọc \texttt{\textbackslash resizebox\{\textbackslash columnwidth\}\{!\}\{...\}}.
+\end{itemize}
+
+\section*{\color{royal} PHẦN B. QUY TẮC NỘI DUNG \& ĐÁNH SỐ ĐỀ MỤC}
+
+\subsection*{1. Đánh số đề mục khớp với báo cáo chính (\texttt{main.pdf})}
+\begin{itemize}
+  \item \textbf{Chương 1. Giới thiệu vấn đề:} \texttt{1.1.} Đặt vấn đề \& Bối cảnh; \texttt{1.6.} Mục tiêu và Đóng góp chính.
+  \item \textbf{Chương 2. Các nghiên cứu liên quan:} \texttt{2.1 \& 2.2.} Hạn chế hướng tiếp cận trước; \texttt{2.3.} Bảng tổng quan nghiên cứu liên quan \& Định vị giải pháp.
+  \item \textbf{Chương 3. Giới thiệu về bộ dữ liệu:} \texttt{3.1 \& 3.4.} Thống kê bộ dữ liệu, ETL và phân chia Train/Val/Test; \texttt{3.3.} Ví dụ trực quan từ dữ liệu thô $\rightarrow$ biểu diễn mô hình.
+  \item \textbf{Chương 4. Cơ sở lý thuyết:} \texttt{4.1 \& 4.2.} Công thức cốt lõi; \texttt{4.3.} Không gian đặc trưng / Cấu hình tầng \& tham số; \texttt{4.4.} Kiến trúc tổng thể (TikZ); \texttt{4.5.} Mô hình \& Siêu tham số.
+  \item \textbf{Chương 5. Thực nghiệm:} \texttt{5.1.} Môi trường \& Hiệu năng; \texttt{5.2.} Grid Search, Tối ưu ngưỡng, Kết quả Test, Ma trận nhầm lẫn; \texttt{5.3.} Ablation Study, Kiểm định đa hạt giống \& Đối chiếu SOTA; \texttt{5.4.} Giải thích XAI (SHAP) \& Kiểm toán lỗi; \texttt{5.5.} Đánh đổi vận hành.
+  \item \textbf{Chương 6. Kết luận và Hướng phát triển:} \texttt{6.1.} Kết luận tổng quát; \texttt{6.2 \& 6.3.} Hạn chế \& Hướng phát triển.
+\end{itemize}
+
+\subsection*{2. Nguyên tắc biên tập nội dung trên slide}
+\begin{itemize}
+  \item \textbf{Cô đọng, trực quan:} Dùng gạch đầu dòng ngắn gọn (1--2 dòng/ý), ưu tiên hình ảnh gốc trong \texttt{figures/}, biểu đồ, sơ đồ TikZ và bảng số liệu thực đo thay cho đoạn văn dài.
+  \item \textbf{Song ngữ chuẩn xác:} Viết tiếng Việt rõ ràng kèm thuật ngữ tiếng Anh chuyên ngành (\textit{Grid Search}, \textit{Ablation Study}, \textit{Early Stopping}, \textit{PR-AUC}, \textit{SHAP}).
+  \item \textbf{Trung thực tuyệt đối:} Mọi số liệu, công thức, tham số mô hình phải khớp 100\% với báo cáo chính.
+\end{itemize}
+
+\end{document}

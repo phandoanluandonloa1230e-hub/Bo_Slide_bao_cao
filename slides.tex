@@ -1,0 +1,376 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1,T5]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shadows}
+\usepackage[most]{tcolorbox}
+
+\graphicspath{{figures/}}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+% --- Bright Academic Palette ---
+\definecolor{royal}{RGB}{38, 48, 168}        % #2630A8
+\definecolor{deepindigo}{RGB}{29, 34, 130}   % #1D2282
+\definecolor{brightemerald}{RGB}{0, 153, 102}% #009966
+\definecolor{mintgreen}{RGB}{0, 120, 56}     % #007838
+\definecolor{crimsonred}{RGB}{188, 0, 0}     % #BC0000
+\definecolor{skyaccent}{RGB}{0, 119, 182}    % #0077B6
+\definecolor{amberaccent}{RGB}{210, 110, 0}  % #D26E00
+
+\definecolor{lightindigo}{RGB}{238, 240, 248}
+\definecolor{lightmint}{RGB}{234, 244, 238}
+\definecolor{lightrose}{RGB}{250, 238, 238}
+\definecolor{rowmint}{RGB}{221, 242, 234}
+\definecolor{rowamber}{RGB}{253, 242, 223}
+\definecolor{rowsky}{RGB}{228, 242, 252}
+\definecolor{softgray}{RGB}{110, 115, 130}
+
+% --- Beamer Colors & Templates ---
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=black!90,bg=white}
+\setbeamercolor{structure}{fg=royal}
+\setbeamercolor{frametitle}{fg=white,bg=royal}
+\setbeamercolor{block title}{fg=white,bg=deepindigo}
+\setbeamercolor{block body}{fg=black!90,bg=lightindigo}
+
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{itemize item}{\color{deepindigo}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{skyaccent}$\circ$}
+
+% --- Equal-Height tcolorbox Cards ---
+\newtcolorbox{indigocard}[2][]{
+  colback=lightindigo, colframe=deepindigo, colbacktitle=deepindigo, coltitle=white,
+  fonttitle=\bfseries, arc=3pt, boxrule=0.8pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, toprule=1pt,
+  enhanced, drop fuzzy shadow=black!18,
+  title={#2}, #1
+}
+\newtcolorbox{mintcard}[2][]{
+  colback=lightmint, colframe=mintgreen, colbacktitle=mintgreen, coltitle=white,
+  fonttitle=\bfseries, arc=3pt, boxrule=0.8pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, toprule=1pt,
+  enhanced, drop fuzzy shadow=black!18,
+  title={#2}, #1
+}
+\newtcolorbox{redcard}[2][]{
+  colback=lightrose, colframe=crimsonred, colbacktitle=crimsonred, coltitle=white,
+  fonttitle=\bfseries, arc=3pt, boxrule=0.8pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, toprule=1pt,
+  enhanced, drop fuzzy shadow=black!18,
+  title={#2}, #1
+}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.92cm,dp=0.28cm,leftskip=0.6cm]{frametitle}%
+    \usebeamerfont{frametitle}\bfseries\large\insertframetitle%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.3ex,dp=1ex,center]{author in head/foot}%
+      \color{white}\scriptsize <Tên Sinh Viên> (CNTT -- UIT)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.38\paperwidth,ht=2.3ex,dp=1ex,center]{title in head/foot}%
+      \color{white}\scriptsize <Tên Đề Tài Rút Gọn>
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.3ex,dp=1ex,right]{date in head/foot}%
+      \color{white}\scriptsize TP. HCM, 2026\hspace*{1.2em}\insertframenumber{} / \inserttotalframenumber\hspace*{1em}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+\setbeamercolor{author in head/foot}{bg=deepindigo,fg=white}
+\setbeamercolor{title in head/foot}{bg=royal,fg=white}
+\setbeamercolor{date in head/foot}{bg=deepindigo,fg=white}
+
+\AtBeginSection[]{
+  \begin{frame}[plain]
+    \vfill
+    \begin{center}
+      {\Huge\bfseries\color{royal}\insertsectionhead}\\[0.35cm]
+      \begin{tikzpicture}
+        \fill[brightemerald] (0,0) rectangle (4.6,0.1);
+      \end{tikzpicture}
+    \end{center}
+    \vfill
+  \end{frame}
+}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: TRANG BÌA
+% ==============================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[royal] (current page.north west) rectangle ([yshift=-0.56\paperheight]current page.north east);
+    \fill[brightemerald] ([yshift=-0.56\paperheight]current page.north west) rectangle ([yshift=-0.575\paperheight]current page.north east);
+
+    \begin{scope}[shift={([xshift=-2.3cm, yshift=-2.3cm]current page.north east)}, opacity=0.18, white, thick]
+      \draw (0,0) circle (0.35);
+      \draw (-1.4,0.8) circle (0.28);
+      \draw (1.5,0.9) circle (0.28);
+      \draw (-1.6,-0.7) circle (0.28);
+      \draw (1.4,-0.9) circle (0.28);
+      \draw (0.25,0.2) -- (1.25,0.78);
+      \draw (-0.25,0.2) -- (-1.15,0.68);
+      \draw (-0.28,-0.15) -- (-1.35,-0.58);
+      \draw (0.25,-0.2) -- (1.15,-0.75);
+    \end{scope}
+
+    \node[anchor=west, text=white, font=\footnotesize\bfseries] at ([xshift=1.0cm, yshift=-0.95cm]current page.north west)
+      {BẢO VỆ ĐỒ ÁN TỐT NGHIỆP \quad $\cdot$ \quad <KHOA / NGÀNH> -- UIT};
+
+    \node[anchor=west, text=white, font=\LARGE\bfseries, text width=12.6cm, align=left] at ([xshift=1.0cm, yshift=-2.45cm]current page.north west)
+      {<TÊN ĐỀ TÀI TIẾNG VIỆT IN HOA>};
+
+    \node[anchor=west, text=white!90, font=\normalsize\itshape] at ([xshift=1.0cm, yshift=-4.15cm]current page.north west)
+      {<Phụ đề / Phạm vi thực nghiệm của đề tài>};
+
+    \node[anchor=west, text=skyaccent, font=\small\bfseries] at ([xshift=1.0cm, yshift=-5.85cm]current page.north west)
+      {NHÓM SINH VIÊN THỰC HIỆN};
+    \draw[skyaccent!45, thick] ([xshift=1.0cm, yshift=-6.1cm]current page.north west) -- ([xshift=7.2cm, yshift=-6.1cm]current page.north west);
+
+    \node[anchor=west, text=black!85, font=\normalsize\bfseries] at ([xshift=1.0cm, yshift=-6.65cm]current page.north west) {<Họ và tên Sinh viên 1>};
+    \node[anchor=west, text=softgray, font=\normalsize] at ([xshift=4.8cm, yshift=-6.65cm]current page.north west) {MSSV: <MSSV 1>};
+
+    \node[anchor=west, text=black!85, font=\normalsize\bfseries] at ([xshift=1.0cm, yshift=-7.25cm]current page.north west) {<Họ và tên Sinh viên 2>};
+    \node[anchor=west, text=softgray, font=\normalsize] at ([xshift=4.8cm, yshift=-7.25cm]current page.north west) {MSSV: <MSSV 2>};
+
+    \node[anchor=west, text=brightemerald, font=\small\bfseries] at ([xshift=8.6cm, yshift=-5.85cm]current page.north west)
+      {GIẢNG VIÊN HƯỚNG DẪN};
+    \draw[brightemerald!45, thick] ([xshift=8.6cm, yshift=-6.1cm]current page.north west) -- ([xshift=14.6cm, yshift=-6.1cm]current page.north west);
+
+    \node[anchor=west, text=black!85, font=\normalsize\bfseries] at ([xshift=8.6cm, yshift=-6.65cm]current page.north west) {<Học vị. Họ tên GVHD>};
+    \node[anchor=west, text=softgray, font=\small] at ([xshift=8.6cm, yshift=-7.25cm]current page.north west) {TP. Hồ Chí Minh, 2026};
+  \end{tikzpicture}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: NỘI DUNG TRÌNH BÀY
+% ==============================================================================
+\begin{frame}{Nội dung trình bày (theo cấu trúc 6 chương)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{indigocard}[equal height group=outline]{Phần 1 -- Mở đầu, Nghiên cứu \& Dữ liệu}
+        \begin{itemize}
+          \item \textbf{Chương 1. Giới thiệu vấn đề:} Bối cảnh, mục tiêu và đóng góp chính.
+          \item \textbf{Chương 2. Các nghiên cứu liên quan:} Hạn chế phương pháp cũ và định vị giải pháp.
+          \item \textbf{Chương 3. Giới thiệu về bộ dữ liệu:} Thống kê, tiền xử lý và ví dụ trực quan.
+        \end{itemize}
+      \end{indigocard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{mintcard}[equal height group=outline]{Phần 2 -- Lý thuyết, Thực nghiệm \& Kết luận}
+        \begin{itemize}
+          \item \textbf{Chương 4. Cơ sở lý thuyết:} Mô hình toán học, kiến trúc và siêu tham số.
+          \item \textbf{Chương 5. Thực nghiệm:} Kết quả đối sánh, Ablation Study và giải thích mô hình (XAI).
+          \item \textbf{Chương 6. Kết luận và Hướng phát triển:} Tổng kết, hạn chế và hướng mở rộng.
+        \end{itemize}
+      \end{mintcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% CHƯƠNG 1
+% ==============================================================================
+\section{Chương 1. Giới thiệu vấn đề}
+
+\begin{frame}{1.1 \& 1.6. Đặt vấn đề, Mục tiêu và Đóng góp chính}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{redcard}[equal height group=ch1]{1.1. Đặt vấn đề \& Thách thức}
+        \begin{itemize}
+          \item Nêu rõ bối cảnh thực tế và khó khăn cốt lõi của bài toán.
+          \item Chỉ ra điểm yếu của các phương pháp truyền thống.
+          \item Chèn biểu đồ hoặc số liệu minh họa (nếu có).
+        \end{itemize}
+      \end{redcard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{mintcard}[equal height group=ch1]{1.6. Mục tiêu và Đóng góp chính}
+        \begin{itemize}
+          \item Xây dựng quy trình xử lý chuẩn xác, chống rò rỉ dữ liệu.
+          \item Cải thiện rõ rệt các độ đo cốt lõi so với baseline.
+          \item Đánh giá hiệu năng vận hành thực tế và giải thích mô hình.
+        \end{itemize}
+      \end{mintcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% CHƯƠNG 2
+% ==============================================================================
+\section{Chương 2. Các nghiên cứu liên quan}
+
+\begin{frame}{2.1 -- 2.3. Tổng quan nghiên cứu liên quan \& Định vị giải pháp}
+  \centering
+  {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{@{}p{3.5cm} p{3.5cm} p{3.2cm} p{3.2cm}@{}}
+    \toprule
+    \textbf{Hướng tiếp cận / Công trình} & \textbf{Cơ chế chính} & \textbf{Ưu điểm} & \textbf{Hạn chế} \\
+    \midrule
+    Phương pháp truyền thống & <Mô tả ngắn> & <Ưu điểm> & <Hạn chế> \\
+    Phương pháp SOTA trước đó & <Mô tả ngắn> & <Ưu điểm> & <Hạn chế> \\
+    \rowcolor{rowsky}
+    \textbf{Phương pháp đề xuất} & \textbf{<Cơ chế đề xuất>} & \textbf{<Ưu điểm nổi bật>} & \textbf{<Phạm vi giới hạn>} \\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+% ==============================================================================
+% CHƯƠNG 3
+% ==============================================================================
+\section{Chương 3. Giới thiệu về bộ dữ liệu}
+
+\begin{frame}{3.1 -- 3.4. Bộ dữ liệu, Tiền xử lý \& Ví dụ chuyển đổi thực tế}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{indigocard}[equal height group=ch3]{3.1 \& 3.4. Thống kê \& Phân chia dữ liệu}
+        \begin{itemize}
+          \item Tổng số mẫu: \textbf{<Số lượng>}; tỷ lệ lớp dương: \textbf{<Tỷ lệ>}.
+          \item Phân chia Train / Val / Test: \textbf{<Tỷ lệ chia>}.
+          \item Quy trình làm sạch, chuẩn hóa và tối ưu bộ nhớ.
+        \end{itemize}
+      \end{indigocard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{mintcard}[equal height group=ch3]{3.3. Trực quan hóa tiền xử lý}
+        \begin{itemize}
+          \item Lấy 1 mẫu dữ liệu thô thực tế (CSV / văn bản / ảnh).
+          \item Minh họa đầu ra sau chuyển đổi (đồ thị, tensor, token).
+          \item Giải thích ý nghĩa trực quan của biểu diễn mới.
+        \end{itemize}
+      \end{mintcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% CHƯƠNG 4
+% ==============================================================================
+\section{Chương 4. Cơ sở lý thuyết}
+
+\begin{frame}{4.4. Kiến trúc tổng thể hệ thống đề xuất}
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+      node distance=0.6cm,
+      box/.style={draw=deepindigo, thick, rounded corners=5pt, align=center, font=\small, inner sep=7pt, minimum height=1.7cm, fill=lightindigo, drop shadow={opacity=0.18}},
+      arr/.style={->, >=latex, very thick, draw=royal}
+  ]
+      \node[box, text width=3.2cm] (s1) {\textbf{1. Tiền xử lý}\\Làm sạch dữ liệu\\Chuẩn hóa đặc trưng};
+      \node[box, text width=3.5cm, fill=lightmint, draw=mintgreen, right=0.6cm of s1] (s2) {\textbf{2. Trích xuất / Mã hóa}\\Biểu diễn đầu vào\\Chống rò rỉ dữ liệu};
+      \node[box, text width=3.4cm, right=0.6cm of s2] (s3) {\textbf{3. Mô hình học}\\Huấn luyện \& Tuning\\Early Stopping};
+      \node[box, text width=3.2cm, fill=rowamber, draw=amberaccent, right=0.6cm of s3] (s4) {\textbf{4. Đánh giá \& XAI}\\Kiểm định tập Test\\Giải thích kết quả};
+
+      \draw[arr] (s1.east) -- (s2.west);
+      \draw[arr] (s2.east) -- (s3.west);
+      \draw[arr] (s3.east) -- (s4.west);
+
+      \node[below=0.35cm of s2, font=\footnotesize\itshape, text=mintgreen, text width=3.5cm, align=center] (n2) {Ghi chú kỹ thuật bước 2\\(không tràn chữ)};
+      \draw[->, >=latex, dashed, thick, mintgreen] (n2.north) -- (s2.south);
+      \node[below=0.35cm of s3, font=\footnotesize\itshape, text=deepindigo, text width=3.4cm, align=center] (n3) {Ghi chú kỹ thuật bước 3\\(tách biệt rõ ràng)};
+      \draw[->, >=latex, dashed, thick, deepindigo] (n3.north) -- (s3.south);
+  \end{tikzpicture}%
+  }
+\end{frame}
+
+% ==============================================================================
+% CHƯƠNG 5
+% ==============================================================================
+\section{Chương 5. Thực nghiệm}
+
+\begin{frame}{5.2 \& 5.3. Kết quả thực nghiệm, Grid Search \& Đối sánh SOTA}
+  \centering
+  {\small\renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{@{}l c c c c@{}}
+    \toprule
+    \textbf{Mô hình} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{PR-AUC} \\
+    \midrule
+    Baseline & -- & -- & -- & -- \\
+    Mô hình SOTA tham khảo & -- & -- & -- & -- \\
+    \rowcolor{rowmint}
+    \textbf{Mô hình đề xuất} & \textbf{--} & \textbf{--} & \textbf{--} & \textbf{--} \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{0.25cm}
+  \begin{block}{Lưu ý trình bày Chương 5}
+    Bổ sung thêm các slide riêng cho: (1) Hiệu năng phần cứng; (2) Bảng Grid Search \& Tham số thực tế; (3) Đường cong PR/ROC \& Ma trận nhầm lẫn; (4) Ablation Study \& 5-Seed; (5) Giải thích XAI (SHAP) \& Phân tích lỗi.
+  \end{block}
+\end{frame}
+
+% ==============================================================================
+% CHƯƠNG 6
+% ==============================================================================
+\section{Chương 6. Kết luận và Hướng phát triển}
+
+\begin{frame}{6.1 -- 6.3. Kết luận, Hạn chế và Hướng phát triển}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{redcard}[equal height group=ch6]{6.2. Hạn chế còn tồn tại}
+        \begin{itemize}
+          \item Hạn chế 1 về cấu trúc dữ liệu / độ trễ.
+          \item Hạn chế 2 về phạm vi kiểm chứng.
+        \end{itemize}
+      \end{redcard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{mintcard}[equal height group=ch6]{6.1 \& 6.3. Kết luận \& Hướng phát triển}
+        \begin{itemize}
+          \item Tổng kết thành tựu cốt lõi đạt được.
+          \item Đề xuất hướng mở rộng mô hình và tập dữ liệu.
+        \end{itemize}
+      \end{mintcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% TRANG CẢM ƠN
+% ==============================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[royal] (current page.north west) rectangle ([yshift=-0.58\paperheight]current page.north east);
+    \fill[brightemerald] ([yshift=-0.58\paperheight]current page.north west) rectangle ([yshift=-0.595\paperheight]current page.north east);
+
+    \node[anchor=center, text=white, font=\small\bfseries] at ([yshift=-1.4cm]current page.north)
+      {ĐỒ ÁN TỐT NGHIỆP -- UIT \quad $\cdot$ \quad <TÊN ĐỀ TÀI RÚT GỌN>};
+
+    \node[anchor=center, text=white, font=\Huge\bfseries] at ([yshift=-2.95cm]current page.north)
+      {Cảm ơn quý thầy cô đã lắng nghe!};
+
+    \fill[brightemerald] ([xshift=-1.8cm, yshift=-3.9cm]current page.north) rectangle ([xshift=1.8cm, yshift=-3.96cm]current page.north);
+
+    \node[anchor=center, text=skyaccent, font=\small\bfseries] at ([yshift=-6.0cm]current page.north)
+      {NHÓM SINH VIÊN THỰC HIỆN};
+
+    \node[anchor=center, text=black!85, font=\normalsize\bfseries] at ([xshift=-3.5cm, yshift=-6.75cm]current page.north) {<Sinh viên 1>};
+    \node[anchor=center, text=softgray, font=\small] at ([xshift=-3.5cm, yshift=-7.25cm]current page.north) {MSSV: <MSSV 1>};
+
+    \node[anchor=center, text=black!85, font=\normalsize\bfseries] at ([xshift=0cm, yshift=-6.75cm]current page.north) {<Sinh viên 2>};
+    \node[anchor=center, text=softgray, font=\small] at ([xshift=0cm, yshift=-7.25cm]current page.north) {MSSV: <MSSV 2>};
+
+    \node[anchor=center, text=black!85, font=\normalsize\bfseries] at ([xshift=3.8cm, yshift=-6.75cm]current page.north) {GVHD: <Họ tên GVHD>};
+    \node[anchor=center, text=softgray, font=\small] at ([xshift=3.8cm, yshift=-7.25cm]current page.north) {TP. Hồ Chí Minh, 2026};
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}
