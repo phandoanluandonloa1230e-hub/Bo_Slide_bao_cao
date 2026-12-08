@@ -36,38 +36,24 @@ Tài liệu này quy định đầy đủ các tiêu chuẩn về **hình thức
 
 ---
 
-## PHẦN B. QUY TẮC NỘI DUNG & ĐÁNH SỐ ĐỀ MỤC
+## PHẦN B. QUY TẮC NỘI DUNG & ĐÁNH SỐ ĐỀ MỤC (ÁP DỤNG CHO MỌI ĐỀ TÀI)
 
-### 1. Đánh số đề mục khớp với báo cáo chính (`main.pdf`)
-Mọi slide nội dung đều phải gắn đúng số chương và số mục từ tài liệu báo cáo gốc để Hội đồng dễ theo dõi song song:
-- **Slide 1:** Trang bìa (Tên đề tài, Nhóm SV, MSSV, GVHD, Địa điểm/Năm).
-- **Slide 2:** Nội dung trình bày (tóm tắt theo 6 chương).
-- **Chương 1. Giới thiệu vấn đề:**
-  - `1.1.` Đặt vấn đề & Bối cảnh bài toán (nêu rõ số liệu thách thức + biểu đồ minh họa).
-  - `1.6.` Mục tiêu và 4 Đóng góp chính của đồ án.
-- **Chương 2. Các nghiên cứu liên quan:**
-  - `2.1 & 2.2.` Hạn chế của các hướng tiếp cận truyền thống / trước đó.
-  - `2.3.` Bảng tổng quan so sánh các công trình liên quan & Định vị đề tài.
-- **Chương 3. Giới thiệu về bộ dữ liệu:**
-  - `3.1 & 3.4.` Thống kê tổng quan bộ dữ liệu, quy trình tiền xử lý/ETL và phân chia Train/Val/Test.
-  - `3.3.` Ví dụ trực quan từ dữ liệu thô thực tế $\rightarrow$ biểu diễn đầu vào của mô hình + Các mẫu hình/lớp đặc trưng.
-- **Chương 4. Cơ sở lý thuyết:**
-  - `4.1 & 4.2.` Công thức toán học cốt lõi & Cơ chế xử lý chính.
-  - `4.3.` Không gian đặc trưng / Kiến trúc từng tầng & Số lượng tham số.
-  - `4.4.` Sơ đồ kiến trúc tổng thể hệ thống (TikZ).
-  - `4.5.` Mô hình huấn luyện & Cấu hình siêu tham số.
-- **Chương 5. Thực nghiệm:**
-  - `5.1.` Môi trường thực nghiệm & Hiệu năng xử lý (độ trễ, thông lượng, tài nguyên).
-  - `5.2.` Kết quả tìm kiếm siêu tham số (*Grid Search*), tối ưu ngưỡng, bảng kết quả trên Test, đường cong PR/ROC và ma trận nhầm lẫn.
-  - `5.3.` Nghiên cứu bóc tách (*Ablation Study*), kiểm định ổn định đa hạt giống và đối chiếu với các mô hình SOTA.
-  - `5.4.` Giải thích mô hình (XAI / SHAP) và kiểm toán phân tích lỗi chi tiết.
-  - `5.5.` Đánh đổi vận hành & Khuyến nghị triển khai thực tế.
-- **Chương 6. Kết luận và Hướng phát triển:**
-  - `6.1.` Kết luận tổng quát.
-  - `6.2 & 6.3.` Hạn chế còn tồn tại và Hướng phát triển tiếp theo.
-- **Slide cuối:** Trang Cảm ơn Hội đồng.
+### 1. Nguyên tắc đánh số đề mục theo báo cáo chính (`main.pdf` / `main.toc`)
+Mọi slide nội dung đều phải gắn **đúng số chương và số tiểu mục tương ứng của chính đề tài đang thực hiện** (ví dụ: `Chương 1`, `1.1.`, `2.1.`, `3.2.`, ...) để Hội đồng dễ theo dõi song song với cuốn báo cáo. Tùy thuộc vào cấu trúc báo cáo của từng ngành (AI/Khoa học dữ liệu, Kỹ thuật phần mềm, Hệ thống thông tin, Mạng/An toàn thông tin, IoT/Nhúng...), tên chương và tiểu mục được ánh xạ linh hoạt theo dàn ý chuẩn sau:
+
+- **Slide 1 (Trang bìa):** Tên đề tài, Khoa/Ngành, Nhóm SV (Họ tên, MSSV), GVHD, Địa điểm/Năm.
+- **Slide 2 (Nội dung trình bày):** Dàn ý tổng quát chia theo các Chương của báo cáo.
+- **Chương 1 -- Giới thiệu vấn đề:** Bối cảnh thực tế, bài toán đặt ra, hạn chế hiện trạng, mục tiêu, phạm vi và đóng góp chính của đề tài.
+- **Chương 2 -- Nghiên cứu liên quan / Khảo sát hiện trạng:** Tổng quan các công trình, hệ thống hoặc thuật toán hiện có; bảng so sánh ưu/nhược điểm và định vị điểm mới của đề tài.
+- **Chương 3 -- Dữ liệu hoặc Phân tích yêu cầu hệ thống:**
+  - *Nhóm đề tài AI / Data:* Thống kê bộ dữ liệu, quy trình làm sạch/ETL, phân chia tập và ví dụ trực quan chuyển đổi dữ liệu thô $\rightarrow$ đầu vào mô hình.
+  - *Nhóm đề tài Phần mềm / Hệ thống / IoT:* Yêu cầu chức năng & phi chức năng, tác nhân sử dụng, mô hình dữ liệu/CSDL hoặc sơ đồ phần cứng đầu vào.
+- **Chương 4 -- Cơ sở lý thuyết & Thiết kế giải pháp:** Nền tảng toán học/thuật toán cốt lõi, sơ đồ kiến trúc tổng thể (TikZ), chi tiết từng tầng/module xử lý và cấu hình tham số/công nghệ.
+- **Chương 5 -- Thực nghiệm / Triển khai & Đánh giá:** Môi trường thực thi, kịch bản kiểm thử hoặc tinh chỉnh tham số, bảng kết quả đối sánh định lượng/định tính với giải pháp đối chứng, phân tích trường hợp lỗi/biên và đánh giá hiệu năng vận hành.
+- **Chương 6 -- Kết luận & Hướng phát triển:** Tổng kết kết quả đạt được so với mục tiêu ban đầu, hạn chế còn tồn tại và hướng mở rộng tiếp theo.
+- **Slide cuối (Trang Cảm ơn):** Lời cảm ơn Hội đồng và thông tin nhóm thực hiện.
 
 ### 2. Nguyên tắc viết nội dung trên slide
 - **Ngắn gọn, gạch ý (Bullet points):** Mỗi ý tối đa 1–2 dòng, làm nổi bật con số hoặc từ khóa bằng màu nhấn (`skyaccent`, `mintgreen`, `crimsonred`) hoặc `\textbf{...}` đúng chỗ.
-- **Trình bày song ngữ hợp lý:** Viết tiếng Việt chuẩn xác, giữ nguyên thuật ngữ tiếng Anh chuyên ngành phổ biến (ví dụ: *Early Stopping*, *Grid Search*, *Ablation Study*, *PR-AUC*, *Precision*, *Recall*, *SHAP*).
-- **Trung thực số liệu:** Mọi bảng, công thức, tham số cây/mạng và biểu đồ nhúng từ `figures/` phải khớp 100% với báo cáo gốc.
+- **Trình bày song ngữ hợp lý:** Viết tiếng Việt chuẩn xác, giữ nguyên thuật ngữ tiếng Anh chuyên ngành phổ biến (tùy lĩnh vực: *API*, *Microservices*, *Latency*, *Throughput*, *Precision/Recall*, *F1-Score*, *Ablation Study*...).
+- **Trung thực số liệu:** Mọi bảng, công thức, tham số hệ thống và biểu đồ nhúng từ `figures/` phải khớp 100% với báo cáo gốc.

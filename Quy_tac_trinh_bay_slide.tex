@@ -69,23 +69,24 @@ Khối cảnh báo (\texttt{crimsonred}) & \texttt{\#BC0000} / \texttt{\#FAEEEE}
   \item \textbf{Chống tràn \& đè chữ:} Mọi nhãn ghi chú trong sơ đồ TikZ phải khai báo \texttt{text width} và \texttt{align=center}; bảng nhiều cột điều chỉnh \texttt{\textbackslash tabcolsep} hoặc bọc \texttt{\textbackslash resizebox\{\textbackslash columnwidth\}\{!\}\{...\}}.
 \end{itemize}
 
-\section*{\color{royal} PHẦN B. QUY TẮC NỘI DUNG \& ĐÁNH SỐ ĐỀ MỤC}
+\section*{\color{royal} PHẦN B. QUY TẮC NỘI DUNG \& ĐÁNH SỐ ĐỀ MỤC (CHO MỌI ĐỀ TÀI)}
 
-\subsection*{1. Đánh số đề mục khớp với báo cáo chính (\texttt{main.pdf})}
+\subsection*{1. Nguyên tắc đánh số đề mục theo báo cáo chính (\texttt{main.pdf} / \texttt{main.toc})}
+Mọi slide nội dung đều phải gắn \textbf{đúng số chương và số tiểu mục của chính đề tài đang thực hiện} (ví dụ: \texttt{Chương 1}, \texttt{1.1.}, \texttt{2.1.}, \texttt{3.2.}, \dots) để Hội đồng dễ theo dõi song song. Khung nội dung chuẩn thích ứng linh hoạt cho mọi chuyên ngành:
 \begin{itemize}
-  \item \textbf{Chương 1. Giới thiệu vấn đề:} \texttt{1.1.} Đặt vấn đề \& Bối cảnh; \texttt{1.6.} Mục tiêu và Đóng góp chính.
-  \item \textbf{Chương 2. Các nghiên cứu liên quan:} \texttt{2.1 \& 2.2.} Hạn chế hướng tiếp cận trước; \texttt{2.3.} Bảng tổng quan nghiên cứu liên quan \& Định vị giải pháp.
-  \item \textbf{Chương 3. Giới thiệu về bộ dữ liệu:} \texttt{3.1 \& 3.4.} Thống kê bộ dữ liệu, ETL và phân chia Train/Val/Test; \texttt{3.3.} Ví dụ trực quan từ dữ liệu thô $\rightarrow$ biểu diễn mô hình.
-  \item \textbf{Chương 4. Cơ sở lý thuyết:} \texttt{4.1 \& 4.2.} Công thức cốt lõi; \texttt{4.3.} Không gian đặc trưng / Cấu hình tầng \& tham số; \texttt{4.4.} Kiến trúc tổng thể (TikZ); \texttt{4.5.} Mô hình \& Siêu tham số.
-  \item \textbf{Chương 5. Thực nghiệm:} \texttt{5.1.} Môi trường \& Hiệu năng; \texttt{5.2.} Grid Search, Tối ưu ngưỡng, Kết quả Test, Ma trận nhầm lẫn; \texttt{5.3.} Ablation Study, Kiểm định đa hạt giống \& Đối chiếu SOTA; \texttt{5.4.} Giải thích XAI (SHAP) \& Kiểm toán lỗi; \texttt{5.5.} Đánh đổi vận hành.
-  \item \textbf{Chương 6. Kết luận và Hướng phát triển:} \texttt{6.1.} Kết luận tổng quát; \texttt{6.2 \& 6.3.} Hạn chế \& Hướng phát triển.
+  \item \textbf{Chương 1 -- Giới thiệu vấn đề:} Bối cảnh thực tế, bài toán đặt ra, hạn chế hiện trạng, mục tiêu, phạm vi và đóng góp chính của đề tài.
+  \item \textbf{Chương 2 -- Nghiên cứu liên quan / Khảo sát hiện trạng:} Tổng quan các công trình, hệ thống hoặc thuật toán hiện có; bảng so sánh ưu/nhược điểm và định vị điểm mới.
+  \item \textbf{Chương 3 -- Dữ liệu hoặc Phân tích yêu cầu hệ thống:} Thống kê dữ liệu, tiền xử lý \& ví dụ trực quan dữ liệu thô $\rightarrow$ đầu vào (nếu là đề tài AI/Data); hoặc phân tích yêu cầu, kiến trúc CSDL/phần cứng (nếu là đề tài Phần mềm/Hệ thống/IoT).
+  \item \textbf{Chương 4 -- Cơ sở lý thuyết \& Thiết kế giải pháp:} Nền tảng toán học/thuật toán cốt lõi, sơ đồ kiến trúc tổng thể (TikZ), chi tiết từng tầng/module và thông số kỹ thuật.
+  \item \textbf{Chương 5 -- Thực nghiệm / Triển khai \& Đánh giá:} Môi trường thực thi, kịch bản kiểm thử/tinh chỉnh tham số, bảng kết quả đối sánh với giải pháp đối chứng, phân tích lỗi/trường hợp biên và đánh giá hiệu năng vận hành.
+  \item \textbf{Chương 6 -- Kết luận \& Hướng phát triển:} Tổng kết kết quả so với mục tiêu ban đầu, hạn chế còn tồn tại và hướng mở rộng tiếp theo.
 \end{itemize}
 
 \subsection*{2. Nguyên tắc biên tập nội dung trên slide}
 \begin{itemize}
   \item \textbf{Cô đọng, trực quan:} Dùng gạch đầu dòng ngắn gọn (1--2 dòng/ý), ưu tiên hình ảnh gốc trong \texttt{figures/}, biểu đồ, sơ đồ TikZ và bảng số liệu thực đo thay cho đoạn văn dài.
-  \item \textbf{Song ngữ chuẩn xác:} Viết tiếng Việt rõ ràng kèm thuật ngữ tiếng Anh chuyên ngành (\textit{Grid Search}, \textit{Ablation Study}, \textit{Early Stopping}, \textit{PR-AUC}, \textit{SHAP}).
-  \item \textbf{Trung thực tuyệt đối:} Mọi số liệu, công thức, tham số mô hình phải khớp 100\% với báo cáo chính.
+  \item \textbf{Song ngữ chuẩn xác:} Viết tiếng Việt rõ ràng kèm thuật ngữ tiếng Anh chuyên ngành phù hợp từng lĩnh vực (\textit{API}, \textit{Latency}, \textit{Throughput}, \textit{Precision/Recall}, \textit{Ablation Study}\dots).
+  \item \textbf{Trung thực tuyệt đối:} Mọi số liệu, công thức, tham số hệ thống phải khớp 100\% với báo cáo chính.
 \end{itemize}
 
 \end{document}

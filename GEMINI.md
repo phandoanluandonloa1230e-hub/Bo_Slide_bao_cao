@@ -14,11 +14,16 @@ Repo này tích hợp sẵn các kỹ năng (`scientific-slides`, `slide-generat
 - **Tiêu đề chuyển mục (`\AtBeginSection`):** Dùng màu sáng rõ, nổi bật (`\color{royal}`), cỡ `\Huge\bfseries` kèm thanh gạch chân `brightemerald`, không dùng màu xám mờ.
 - **Chống tràn khung & Chữ đè nhau:** Mọi nhãn TikZ phải đặt `text width` và `align=center` hợp lý; bảng nhiều cột phải căn chỉnh `\tabcolsep` hoặc bọc `\resizebox{\columnwidth}{!}{...}`. Biên dịch **3 lượt** `pdflatex -interaction=nonstopmode slides.tex` để `tcolorbox` cân bằng chiều cao hoàn chỉnh và đảm bảo `0` Errors, `0` Overfull `\hbox`.
 
-## 2. Quy tắc Nội dung & Đánh số Đề mục
-- **Đánh số đề mục khớp `main.pdf`:**
-  - Các trang chuyển mục giữ nguyên tên chương: `Chương 1. Giới thiệu vấn đề`, `Chương 2. Các nghiên cứu liên quan`, `Chương 3. Giới thiệu về bộ dữ liệu`, `Chương 4. Cơ sở lý thuyết`, `Chương 5. Thực nghiệm`, `Chương 6. Kết luận và Hướng phát triển`.
-  - Mọi tiêu đề slide (`\begin{frame}{...}`) phải mang đúng số hiệu tiểu mục tương ứng từ khóa luận/đồ án (ví dụ: `1.1.`, `1.6.`, `2.1 & 2.2.`, `3.3.`, `4.4.`, `5.2.`, `5.3.1.`, `6.1.`).
-- **Đủ ý, cô đọng, trực quan:**
-  - Viết tiếng Việt ngắn gọn, súc tích kèm thuật ngữ tiếng Anh chuyên ngành trong ngoặc hoặc in nghiêng; không chép nguyên văn cả đoạn văn xuôi dài vào slide.
-  - Ưu tiên hình ảnh gốc từ `figures/`, sơ đồ TikZ, bảng số liệu đối chiếu thực đo, ví dụ chuyển đổi dữ liệu thực tế (CSV $\rightarrow$ đồ thị/tensor), cấu hình tham số, *Grid Search*, *Ablation Study*, đối chiếu SOTA và phân tích giải thích/lỗi (XAI).
-  - Không bịa đặt số liệu hay trích dẫn; mọi con số phải khớp hoàn toàn với báo cáo gốc.
+## 2. Quy tắc Nội dung & Đánh số Đề mục (Áp dụng cho mọi đề tài)
+- **Đánh số đề mục linh hoạt theo báo cáo gốc (`main.pdf` / `main.toc`):**
+  - Mọi trang chuyển mục (`\section{...}`) và tiêu đề slide (`\begin{frame}{...}`) phải bám đúng tên Chương và số hiệu tiểu mục (`1.1.`, `2.1.`, `3.2.`, ...) của **chính đề tài đang thực hiện**, không áp cứng số mục của một đề tài mẫu nào.
+- **Khung nội dung chuẩn thích ứng theo loại đề tài:**
+  - **Mở đầu:** Bối cảnh thực tế, bài toán cần giải quyết, mục tiêu và đóng góp chính.
+  - **Nghiên cứu liên quan / Khảo sát:** Bảng so sánh các giải pháp/công trình hiện có và định vị điểm mới của đề tài.
+  - **Dữ liệu / Yêu cầu hệ thống:** Tổng quan bộ dữ liệu + ví dụ trực quan tiền xử lý (với đề tài AI/Data), hoặc phân tích yêu cầu, kiến trúc CSDL/phần cứng (với đề tài Phần mềm/Hệ thống/IoT).
+  - **Cơ sở lý thuyết & Thiết kế:** Nền tảng toán học/thuật toán, sơ đồ kiến trúc tổng thể (TikZ), cấu hình các tầng/module và thông số kỹ thuật.
+  - **Thực nghiệm / Triển khai & Đánh giá:** Môi trường thực thi, kịch bản kiểm thử/tinh chỉnh tham số, bảng đối sánh kết quả với giải pháp đối chứng, phân tích lỗi/hạn chế và đánh giá hiệu năng vận hành.
+  - **Kết luận & Hướng phát triển:** Đối chiếu kết quả với mục tiêu đề ra, nêu hạn chế và hướng mở rộng.
+- **Nguyên tắc biên tập & Trung thực:**
+  - Viết tiếng Việt ngắn gọn, súc tích kèm thuật ngữ tiếng Anh chuyên ngành; không chép cả đoạn văn xuôi dài vào slide.
+  - Ưu tiên hình ảnh gốc từ `figures/`, sơ đồ TikZ, bảng số liệu thực đo; tuyệt đối không bịa đặt số liệu hay trích dẫn.

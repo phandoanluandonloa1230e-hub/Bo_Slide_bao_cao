@@ -192,7 +192,7 @@
 % ==============================================================================
 \section{Chương 1. Giới thiệu vấn đề}
 
-\begin{frame}{1.1 \& 1.6. Đặt vấn đề, Mục tiêu và Đóng góp chính}
+\begin{frame}{1.1 \& 1.2. Đặt vấn đề, Mục tiêu và Đóng góp chính}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \begin{redcard}[equal height group=ch1]{1.1. Đặt vấn đề \& Thách thức}
@@ -204,7 +204,7 @@
       \end{redcard}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{mintcard}[equal height group=ch1]{1.6. Mục tiêu và Đóng góp chính}
+      \begin{mintcard}[equal height group=ch1]{1.2. Mục tiêu và Đóng góp chính}
         \begin{itemize}
           \item Xây dựng quy trình xử lý chuẩn xác, chống rò rỉ dữ liệu.
           \item Cải thiện rõ rệt các độ đo cốt lõi so với baseline.
@@ -238,24 +238,24 @@
 % ==============================================================================
 % CHƯƠNG 3
 % ==============================================================================
-\section{Chương 3. Giới thiệu về bộ dữ liệu}
+\section{Chương 3. Dữ liệu / Yêu cầu hệ thống}
 
-\begin{frame}{3.1 -- 3.4. Bộ dữ liệu, Tiền xử lý \& Ví dụ chuyển đổi thực tế}
+\begin{frame}{3.1 \& 3.2. Tổng quan Dữ liệu / Yêu cầu \& Tiền xử lý}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{indigocard}[equal height group=ch3]{3.1 \& 3.4. Thống kê \& Phân chia dữ liệu}
+      \begin{indigocard}[equal height group=ch3]{3.1. Tổng quan Dữ liệu / Yêu cầu}
         \begin{itemize}
-          \item Tổng số mẫu: \textbf{<Số lượng>}; tỷ lệ lớp dương: \textbf{<Tỷ lệ>}.
-          \item Phân chia Train / Val / Test: \textbf{<Tỷ lệ chia>}.
-          \item Quy trình làm sạch, chuẩn hóa và tối ưu bộ nhớ.
+          \item Mô tả nguồn dữ liệu, quy mô mẫu hoặc yêu cầu hệ thống.
+          \item Quy cách phân chia dữ liệu hoặc kiến trúc CSDL/phần cứng.
+          \item Quy trình làm sạch, chuẩn hóa và tối ưu tài nguyên.
         \end{itemize}
       \end{indigocard}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{mintcard}[equal height group=ch3]{3.3. Trực quan hóa tiền xử lý}
+      \begin{mintcard}[equal height group=ch3]{3.2. Minh họa trực quan đầu vào}
         \begin{itemize}
-          \item Lấy 1 mẫu dữ liệu thô thực tế (CSV / văn bản / ảnh).
-          \item Minh họa đầu ra sau chuyển đổi (đồ thị, tensor, token).
+          \item Lấy 1 ví dụ thực tế từ dữ liệu thô hoặc luồng nghiệp vụ.
+          \item Minh họa đầu ra sau khi chuẩn hóa / thiết kế.
           \item Giải thích ý nghĩa trực quan của biểu diễn mới.
         \end{itemize}
       \end{mintcard}
@@ -298,22 +298,22 @@
 % ==============================================================================
 \section{Chương 5. Thực nghiệm}
 
-\begin{frame}{5.2 \& 5.3. Kết quả thực nghiệm, Grid Search \& Đối sánh SOTA}
+\begin{frame}{5.1 \& 5.2. Kết quả thực nghiệm / kiểm thử \& Đối sánh}
   \centering
   {\small\renewcommand{\arraystretch}{1.22}
   \begin{tabular}{@{}l c c c c@{}}
     \toprule
-    \textbf{Mô hình} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{PR-AUC} \\
+    \textbf{Giải pháp / Mô hình} & \textbf{Tiêu chí 1} & \textbf{Tiêu chí 2} & \textbf{Tiêu chí 3} & \textbf{Hiệu năng} \\
     \midrule
-    Baseline & -- & -- & -- & -- \\
-    Mô hình SOTA tham khảo & -- & -- & -- & -- \\
+    Giải pháp cơ sở (Baseline) & -- & -- & -- & -- \\
+    Giải pháp đối chứng (SOTA) & -- & -- & -- & -- \\
     \rowcolor{rowmint}
-    \textbf{Mô hình đề xuất} & \textbf{--} & \textbf{--} & \textbf{--} & \textbf{--} \\
+    \textbf{Giải pháp đề xuất} & \textbf{--} & \textbf{--} & \textbf{--} & \textbf{--} \\
     \bottomrule
   \end{tabular}}
   \vspace{0.25cm}
-  \begin{block}{Lưu ý trình bày Chương 5}
-    Bổ sung thêm các slide riêng cho: (1) Hiệu năng phần cứng; (2) Bảng Grid Search \& Tham số thực tế; (3) Đường cong PR/ROC \& Ma trận nhầm lẫn; (4) Ablation Study \& 5-Seed; (5) Giải thích XAI (SHAP) \& Phân tích lỗi.
+  \begin{block}{Lưu ý trình bày Chương 5 (tùy theo đề tài)}
+    Bổ sung các slide chi tiết về: (1) Môi trường triển khai \& tài nguyên; (2) Kịch bản kiểm thử / tinh chỉnh tham số; (3) Biểu đồ kết quả \& đối sánh định lượng; (4) Phân tích trường hợp biên / giải thích kết quả.
   \end{block}
 \end{frame}
 
