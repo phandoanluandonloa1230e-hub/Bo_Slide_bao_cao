@@ -30,9 +30,10 @@ Tài liệu này quy định đầy đủ các tiêu chuẩn về **hình thức
 
 ### 4. Đồng bộ kích thước khối & Chống lỗi hiển thị
 - **Kích thước ô đồng đều:** Toàn bộ các cặp khối song song (2 cột hoặc lưới 2×2) **bắt buộc** sử dụng `tcolorbox` (`indigocard`, `mintcard`, `redcard`) với `equal height group=<tên_nhóm>` để hai ô cạnh nhau luôn cao bằng nhau, không bị lệch cao-thấp.
-- **Chống tràn & đè chữ:**
+- **Chống tràn, lấn chân trang & đè chữ:**
+  - Tuyệt đối không để khối nội dung (`tcolorbox` / `block`) hoặc chữ tràn sát/lấn xuống thanh chân trang (`footline`); phải cân đối khoảng cách, dùng `\small`/`\footnotesize` hoặc tách thành nhiều slide để đạt **`0` `Overfull \vbox`** và **`0` `Overfull \hbox`**.
   - Các nhãn ghi chú trong sơ đồ TikZ phải khai báo `text width` và `align=center` để tự xuống dòng gọn gàng, kèm mũi tên nối rõ ràng.
-  - Bảng nhiều cột dùng `\scriptsize` kèm `\setlength{\tabcolsep}{3pt..4pt}` hoặc bọc `\resizebox{\columnwidth}{!}{...}` để không phát sinh `Overfull \hbox`.
+  - Bảng nhiều cột dùng `\scriptsize` kèm `\setlength{\tabcolsep}{3pt..4pt}` hoặc bọc `\resizebox{\columnwidth}{!}{...}` để không tràn ngang.
 
 ---
 

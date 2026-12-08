@@ -66,7 +66,7 @@ Khối cảnh báo (\texttt{crimsonred}) & \texttt{\#BC0000} / \texttt{\#FAEEEE}
   \item \textbf{Trang bìa \& Trang cảm ơn:} Chia 2 tầng: nửa trên (56\%--58\%) nền xanh \texttt{royal} có watermark đồ thị và dải phân cách \texttt{brightemerald}; nửa dưới nền trắng chia rõ cột \texttt{NHÓM SINH VIÊN THỰC HIỆN} và \texttt{GIẢNG VIÊN HƯỚNG DẪN}.
   \item \textbf{Trang chuyển mục (\texttt{\textbackslash AtBeginSection}):} Chữ cỡ lớn \texttt{\textbackslash Huge\textbackslash bfseries} màu sáng rõ \texttt{royal} (\texttt{\#2630A8}), kèm thanh gạch chân \texttt{brightemerald}; tuyệt đối không dùng màu xám mờ.
   \item \textbf{Kích thước ô bằng nhau (\texttt{Equal Height}):} Khi đặt 2 hoặc 4 khối song song, bắt buộc dùng \texttt{tcolorbox} (\texttt{indigocard}, \texttt{mintcard}, \texttt{redcard}) kèm thuộc tính \texttt{equal height group=<tên\_nhóm>} để mọi ô trong cùng hàng có chiều cao bằng nhau tuyệt đối.
-  \item \textbf{Chống tràn \& đè chữ:} Mọi nhãn ghi chú trong sơ đồ TikZ phải khai báo \texttt{text width} và \texttt{align=center}; bảng nhiều cột điều chỉnh \texttt{\textbackslash tabcolsep} hoặc bọc \texttt{\textbackslash resizebox\{\textbackslash columnwidth\}\{!\}\{...\}}.
+  \item \textbf{Chống tràn, lấn chân trang \& đè chữ:} Tuyệt đối không để khối nội dung hay văn bản lấn xuống thanh chân trang (\texttt{footline}); cân đối cỡ chữ hoặc tách slide để đạt \textbf{0 \texttt{Overfull \textbackslash vbox}} và \textbf{0 \texttt{Overfull \textbackslash hbox}}. Nhãn TikZ phải có \texttt{text width} và \texttt{align=center}; bảng nhiều cột bọc \texttt{\textbackslash resizebox\{\textbackslash columnwidth\}\{!\}\{...\}}.
 \end{itemize}
 
 \section*{\color{royal} PHẦN B. QUY TẮC NỘI DUNG \& ĐÁNH SỐ ĐỀ MỤC (CHO MỌI ĐỀ TÀI)}
