@@ -73,15 +73,23 @@ Tài liệu tổng hợp đầy đủ các quy chuẩn về **kỹ thuật biên
 
 ---
 
-## 4. Trang bìa, Trang chuyển mục & Trang Cảm ơn
+## 4. Trang bìa, Trang chuyển chương & Trang Cảm ơn
 
 - **Trang bìa & Trang Cảm ơn (bố cục 2 tầng):**
-  - Nửa trên (`56%`–`58%` chiều cao): Nền `royal`, chữ trắng in đậm, watermark đồ thị mờ (`opacity=0.13–0.16`) bên góc phải, dải phân cách xanh ngọc `brightemerald`.
-  - **Tiêu đề chính đề tài trên trang bìa:** Bắt buộc viết **IN HOA toàn bộ**, cỡ chữ to nổi bật (`\fontsize{17}{22}\selectfont\bfseries` hoặc tương đương), ngắt dòng cân đối 2–3 dòng đều nhau (không để rớt lẻ 1 từ sang dòng mới) và không đè lên watermark đồ thị.
+  - Nửa trên (`56%`–`58%` chiều cao): Nền `royal` (`#2630A8`), chữ trắng in đậm, watermark đồ thị mờ (`opacity=0.13–0.16`) bên góc phải, dải phân cách xanh ngọc `brightemerald` (`#009966`).
+  - **Tiêu đề chính đề tài trên trang bìa:** Viết **IN HOA toàn bộ**, cỡ chữ nổi bật nhưng **cân đối hài hòa** với dòng tên môn học phía trên và phụ đề phía dưới (ví dụ `\fontsize{13.8}{19.5}\selectfont\bfseries` cho tiêu đề 2 dòng cân đối; không quá khổng lồ và không để rớt lẻ 1 từ sang dòng mới).
   - Dòng tên môn học / mã lớp trên trang bìa phải cùng font và cùng độ đậm toàn dòng (không bọc mã lớp trong `\texttt{...}`).
   - Nửa dưới (`42%`–`44%` chiều cao): Nền trắng chia 2 cột `NHÓM SINH VIÊN THỰC HIỆN` (trái) và `GIẢNG VIÊN HƯỚNG DẪN` (phải).
   - **Căn thẳng cùng đường cơ sở:** Bắt buộc dùng `anchor=base west` cho tất cả các node chữ ở nửa dưới để hai cột trái–phải thẳng tắp trên cùng một đường baseline bất kể dấu tiếng Việt trên/dưới.
-- **Trang chuyển mục (`\AtBeginSection`):** Tiêu đề cỡ `\Huge\bfseries` màu sáng rõ `royal`, căn giữa kèm thanh gạch chân `brightemerald`.
+- **Trang tiêu đề / chuyển chương (`\sectioncover`) đứng trước mỗi mục/chương (`01`, `02`, ...):**
+  - **Tách biệt tông màu với Trang bìa chính:** Nửa trên (`40%` chiều cao) dùng nền **xanh dương sáng (`skyaccent #0077B6`)**, dải phân cách `brightemerald` (`#009966`), **không ghi chữ `PHẦN 1`..`PHẦN 5`** và **không đặt hình minh họa 5 vòng tròn mờ** ở góc phải.
+  - **Ô số chương `01`, `02`, ... trong suốt hài hòa:** Dùng phong cách kính mờ (`fill=white, fill opacity=0.18, draw=white!65, draw opacity=0.75, line width=1.1pt, text=white, text opacity=1`) nổi bật nhẹ nhàng trên nền `skyaccent`.
+  - **Tiêu đề chương:** Chữ trắng in đậm cỡ `\fontsize{18.5}{23.5}\selectfont\bfseries`, ngắt dòng gọn không rớt lẻ từ.
+  - **Nửa dưới không kẻ khung (`frameless`), theo đúng định dạng `GIẢNG VIÊN HƯỚNG DẪN` của trang bìa:**
+    - Tiêu đề `NỘI DUNG CHÍNH` in đậm `\small\bfseries`, màu `brightemerald`, kèm đường kẻ mảnh `brightemerald!45` ngay bên dưới.
+    - Danh sách tiểu mục bên dưới **bỏ hoàn toàn dấu chấm tròn đầu dòng** (`\setbeamertemplate{itemize item}{}`, `\setlength{\leftmargini}{0pt}`), căn thẳng lề trái dưới `NỘI DUNG CHÍNH`, số tiểu mục in đậm màu `skyaccent` (`\pos{1.1.}`...), **đồng nhất 100% cùng một font chữ** (không dùng `\texttt{...}` trong danh sách mục lục chương) và thống nhất khoảng cách dòng (`\itemsep=5pt`).
+    - *Mẹo kỹ thuật LaTeX:* Đặt danh sách tiểu mục **bên ngoài** `tikzpicture[remember picture, overlay]` và nhớ thêm `\par` ngay sau `\end{tikzpicture}` trước `\vspace*{...}` để không bị trượt tọa độ.
+    - Gắn `\pdfbookmark[1]{...}{secN}` trực tiếp trên trang tiêu đề chương.
 
 ---
 

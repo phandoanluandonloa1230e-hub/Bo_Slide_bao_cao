@@ -153,6 +153,36 @@
   \end{frame}
 }
 
+% --- Section Cover Slide Helper (Light Sky-Blue Banner + Frosted-Glass Badge + Frameless Outline) ---
+\newcommand{\sectioncover}[5]{%
+  \begin{frame}[plain]
+    \pdfbookmark[1]{#1}{#2}
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[skyaccent] (current page.north west) rectangle ([yshift=-0.40\paperheight]current page.north east);
+      \fill[brightemerald] ([yshift=-0.40\paperheight]current page.north west) rectangle ([yshift=-0.415\paperheight]current page.north east);
+
+      \node[rectangle, rounded corners=7pt, fill=white, fill opacity=0.18, draw=white!65, draw opacity=0.75, line width=1.1pt, text=white, text opacity=1, font=\fontsize{24}{28}\selectfont\bfseries, minimum width=1.65cm, minimum height=1.55cm, align=center]
+        at ([xshift=1.85cm, yshift=-1.80cm]current page.north west) {#3};
+
+      \node[anchor=west, text=white, font=\fontsize{18.5}{23.5}\selectfont\bfseries, text width=12.3cm, align=left]
+        at ([xshift=3.05cm, yshift=-1.80cm]current page.north west) {#4};
+
+      \node[anchor=base west, text=brightemerald, font=\small\bfseries]
+        at ([xshift=1.0cm, yshift=-4.62cm]current page.north west) {NỘI DUNG CHÍNH};
+      \draw[brightemerald!45, thick]
+        ([xshift=1.0cm, yshift=-4.79cm]current page.north west) -- ([xshift=15.0cm, yshift=-4.79cm]current page.north west);
+    \end{tikzpicture}\par
+    \vspace*{4.55cm}
+    \begin{minipage}{\textwidth}
+      \setbeamertemplate{itemize item}{}%
+      \setlength{\leftmargini}{0pt}%
+      \small
+      #5
+    \end{minipage}
+    \vfill
+  \end{frame}
+}
+
 \begin{document}
 
 % ==============================================================================
@@ -163,7 +193,7 @@
     \fill[royal] (current page.north west) rectangle ([yshift=-0.56\paperheight]current page.north east);
     \fill[brightemerald] ([yshift=-0.56\paperheight]current page.north west) rectangle ([yshift=-0.575\paperheight]current page.north east);
 
-    \begin{scope}[shift={([xshift=-2.3cm, yshift=-2.3cm]current page.north east)}, opacity=0.16, white, thick]
+    \begin{scope}[shift={([xshift=-2.0cm, yshift=-2.55cm]current page.north east)}, opacity=0.13, white, thick]
       \draw (0,0) circle (0.35);
       \draw (-1.4,0.8) circle (0.28);
       \draw (1.5,0.9) circle (0.28);
@@ -175,13 +205,13 @@
       \draw (0.25,-0.2) -- (1.15,-0.75);
     \end{scope}
 
-    \node[anchor=west, text=white!95, font=\footnotesize\bfseries] at ([xshift=1.0cm, yshift=-0.95cm]current page.north west)
-      {BẢO VỆ ĐỒ ÁN TỐT NGHIỆP \quad $\cdot$ \quad <KHOA / NGÀNH> -- UIT};
+    \node[anchor=west, text=white!90, font=\footnotesize\bfseries] at ([xshift=0.95cm, yshift=-0.92cm]current page.north west)
+      {MÔN HỌC / ĐỒ ÁN: <TÊN MÔN HỌC> (<MÃ LỚP>)};
 
-    \node[anchor=west, text=white, font=\fontsize{17}{22}\selectfont\bfseries, text width=12.6cm, align=left] at ([xshift=1.0cm, yshift=-2.45cm]current page.north west)
-      {<TÊN ĐỀ TÀI TIẾNG VIỆT IN HOA>};
+    \node[anchor=west, text=white, font=\fontsize{13.8}{19.5}\selectfont\bfseries, text width=14.1cm, align=left] at ([xshift=0.95cm, yshift=-2.48cm]current page.north west)
+      {TÊN ĐỀ TÀI TIẾNG VIỆT IN HOA (DÒNG 1)\\TÊN ĐỀ TÀI TIẾNG VIỆT IN HOA (DÒNG 2)};
 
-    \node[anchor=west, text=white!90, font=\normalsize\itshape, text width=12.6cm, align=left] at ([xshift=1.0cm, yshift=-4.05cm]current page.north west)
+    \node[anchor=west, text=white!90, font=\normalsize\itshape, text width=14.1cm, align=left] at ([xshift=0.95cm, yshift=-4.08cm]current page.north west)
       {<Phụ đề / Phạm vi thực nghiệm của đề tài>};
 
     \node[anchor=base west, text=skyaccent, font=\small\bfseries] at ([xshift=1.0cm, yshift=-5.88cm]current page.north west)
@@ -233,7 +263,12 @@
 % ==============================================================================
 % CHƯƠNG 1
 % ==============================================================================
-\section{Chương 1. Giới thiệu vấn đề}
+\sectioncover{1. Giới thiệu vấn đề}{sec01}{01}{Giới thiệu vấn đề}{%
+  \begin{itemize}\setlength{\itemsep}{5pt}
+    \item \pos{1.1.} Đặt vấn đề và các thách thức thực tế của bài toán.
+    \item \pos{1.2.} Mục tiêu nghiên cứu và các đóng góp chính của đề tài.
+  \end{itemize}
+}
 
 \begin{frame}{1.1 \& 1.2. Đặt vấn đề, Mục tiêu và Đóng góp chính}
   \begin{columns}[T,totalwidth=\textwidth]
@@ -261,7 +296,13 @@
 % ==============================================================================
 % CHƯƠNG 2
 % ==============================================================================
-\section{Chương 2. Các nghiên cứu liên quan}
+\sectioncover{2. Các nghiên cứu liên quan}{sec02}{02}{Các nghiên cứu liên quan}{%
+  \begin{itemize}\setlength{\itemsep}{5pt}
+    \item \pos{2.1.} Tổng quan các phương pháp truyền thống và hiện đại (SOTA).
+    \item \pos{2.2.} Phân tích ưu, nhược điểm và định vị khoảng trống nghiên cứu.
+    \item \pos{2.3.} Đề xuất hướng tiếp cận mới của nhóm thực hiện.
+  \end{itemize}
+}
 
 \begin{frame}{2.1 -- 2.3. Tổng quan nghiên cứu liên quan \& Định vị giải pháp}
   \centering
@@ -283,7 +324,12 @@
 % ==============================================================================
 % CHƯƠNG 3
 % ==============================================================================
-\section{Chương 3. Dữ liệu / Yêu cầu hệ thống}
+\sectioncover{3. Dữ liệu / Yêu cầu hệ thống}{sec03}{03}{Dữ liệu / Yêu cầu hệ thống}{%
+  \begin{itemize}\setlength{\itemsep}{5pt}
+    \item \pos{3.1.} Nguồn dữ liệu, quy mô mẫu và quy trình tiền xử lý chuẩn hóa.
+    \item \pos{3.2.} Minh họa trực quan đầu vào và đặc trưng biểu diễn.
+  \end{itemize}
+}
 
 \begin{frame}{3.1 \& 3.2. Tổng quan Dữ liệu / Yêu cầu \& Tiền xử lý}
   \begin{columns}[T,totalwidth=\textwidth]
@@ -311,7 +357,12 @@
 % ==============================================================================
 % CHƯƠNG 4
 % ==============================================================================
-\section{Chương 4. Cơ sở lý thuyết}
+\sectioncover{4. Cơ sở lý thuyết}{sec04}{04}{Cơ sở lý thuyết}{%
+  \begin{itemize}\setlength{\itemsep}{5pt}
+    \item \pos{4.1.} Nền tảng toán học và cơ chế cốt lõi của mô hình.
+    \item \pos{4.2.} Kiến trúc tổng thể hệ thống và thiết lập siêu tham số.
+  \end{itemize}
+}
 
 \begin{frame}{4.4. Kiến trúc tổng thể hệ thống đề xuất}
   \centering
@@ -344,7 +395,12 @@
 % ==============================================================================
 % CHƯƠNG 5
 % ==============================================================================
-\section{Chương 5. Thực nghiệm}
+\sectioncover{5. Thực nghiệm \& Đánh giá}{sec05}{05}{Thực nghiệm \& Đánh giá}{%
+  \begin{itemize}\setlength{\itemsep}{5pt}
+    \item \pos{5.1.} Môi trường thực thi, kịch bản kiểm thử và chỉ số đánh giá.
+    \item \pos{5.2.} Kết quả đối sánh với các mô hình cơ sở và phân tích lỗi.
+  \end{itemize}
+}
 
 \begin{frame}{5.1 \& 5.2. Kết quả thực nghiệm / kiểm thử \& Đối sánh}
   \centering
@@ -370,7 +426,12 @@
 % ==============================================================================
 % CHƯƠNG 6
 % ==============================================================================
-\section{Chương 6. Kết luận và Hướng phát triển}
+\sectioncover{6. Kết luận và Hướng phát triển}{sec06}{06}{Kết luận và Hướng phát triển}{%
+  \begin{itemize}\setlength{\itemsep}{5pt}
+    \item \pos{6.1.} Tổng kết kết quả đạt được so với mục tiêu đề ra.
+    \item \pos{6.2.} Các hạn chế còn tồn tại và hướng phát triển mở rộng.
+  \end{itemize}
+}
 
 \begin{frame}{6.1 -- 6.3. Kết luận, Hạn chế và Hướng phát triển}
   \begin{columns}[T,totalwidth=\textwidth]

@@ -9,7 +9,8 @@ Repo này tích hợp sẵn các kỹ năng (`scientific-slides`, `slide-generat
   - Thanh tiêu đề đầu slide (`frametitle`): Nền `royal` (`#2630A8`), chữ trắng in đậm, **căn giữa theo chiều dọc** (`\vbox to 1.02cm{\vfil\hbox{...\strut\insertframetitle}\vfil}`), **không dùng `\texttt{...}`** trong tiêu đề đầu slide, dòng tên môn học trang bìa hay tiêu đề thẻ để đảm bảo đồng nhất 1 font in đậm.
   - Điểm nhấn & đường phân cách: `brightemerald` (`#009966`), `deepindigo` (`#1D2282`), `mintgreen` (`#007838`), `crimsonred` (`#BC0000`), `skyaccent` (`#0077B6`), `amberaccent` (`#D26E00`).
   - Nền thẻ pastel: `lightindigo` (`#EEF0F8`), `lightmint` (`#EAF4EE`), `lightrose` (`#FAEEEE`); màu tô dòng bảng: `rowmint`, `rowsky`, `rowamber`.
-- **Slide Bìa & Slide Cảm ơn:** Bố cục 2 tầng (nửa trên nền `royal` kèm watermark đồ thị nhẹ và dải phân cách `brightemerald`, tiêu đề chính viết **IN HOA**, cỡ to nổi bật `\fontsize{17}{22}\selectfont\bfseries`, ngắt dòng đều; nửa dưới nền trắng chia 2 cột `NHÓM SINH VIÊN THỰC HIỆN` và `GIẢNG VIÊN HƯỚNG DẪN`, dùng `anchor=base west` để khóa thẳng cùng đường baseline).
+- **Slide Bìa & Slide Cảm ơn:** Bố cục 2 tầng (nửa trên nền `royal` kèm watermark đồ thị nhẹ và dải phân cách `brightemerald`, tiêu đề chính viết **IN HOA**, cỡ cân đối hài hòa `\fontsize{13.8}{19.5}\selectfont\bfseries` ngắt dòng đều 2 dòng; nửa dưới nền trắng chia 2 cột `NHÓM SINH VIÊN THỰC HIỆN` và `GIẢNG VIÊN HƯỚNG DẪN`, dùng `anchor=base west` để khóa thẳng cùng đường baseline).
+- **Trang tiêu đề / chuyển chương (`\sectioncover`):** Nửa trên (`40%`) nền xanh dương sáng `skyaccent` (`#0077B6`) + dải `brightemerald`, không ghi chữ `PHẦN`, không đặt watermark 5 vòng tròn; ô số chương `01`..`05` nền kính mờ trong suốt (`fill=white, fill opacity=0.18, draw=white!65`), tiêu đề trắng in đậm `18.5pt`. Nửa dưới nền trắng **không kẻ khung**, mục `NỘI DUNG CHÍNH` cùng định dạng `GIẢNG VIÊN HƯỚNG DẪN` (`\small\bfseries` màu `brightemerald` + đường kẻ mảnh), danh sách tiểu mục **bỏ dấu chấm tròn đầu dòng**, số mục `\pos{...}`, đồng nhất 100% font chữ (không dùng `\texttt`).
 - **Chân trang (`footline`):** 3 ô `deepindigo | royal | deepindigo`, ghi ngắn gọn (không lặp từ thừa).
 - **Căn đều hai bên (`Justified`) trong mọi ô thẻ:** Nạp `ragged2e` và `etoolbox`; mọi nội dung bên trong `indigocard`/`mintcard`/`redcard` (kể cả `itemize`/`enumerate`) bắt buộc căn đều hai bên (`\justifying\emergencystretch=2em` qua `before upper`, `\@listi`, `\@listii` và template `itemize/enumerate`). Tiêu đề slide và tiêu đề thẻ (`halign title=flush left`) vẫn căn trái.
 - **Đồng bộ kích thước ô & Căn khít mép ngoài:**
@@ -19,8 +20,7 @@ Repo này tích hợp sẵn các kỹ năng (`scientific-slides`, `slide-generat
 - **Bảng biểu & Đồ thị:**
   - Bảng có `\rowcolor` **không dùng `@{}`** ở hai đầu định nghĩa cột `tabular` để nền tô khớp chính xác chiều dài đường kẻ đen và bề rộng khung trên/dưới.
   - Đồ thị tỷ lệ ngang rộng ưu tiên đặt phía dưới thẻ mô tả 2 cột gọn, cắt viền trắng thừa (`trim/clip`) khi cần để phóng to tối đa mà không tràn khung.
-- **Tiêu đề chuyển mục (`\AtBeginSection`):** Dùng màu `royal`, cỡ `\Huge\bfseries` kèm thanh gạch chân `brightemerald`.
-- **Biên dịch & Nghiệm thu:** Xóa `.aux` cũ nếu đổi chiều cao thẻ, biên dịch **3 lượt** `pdflatex -interaction=nonstopmode slides.tex`, kiểm tra `.log` đạt **`0` Errors, `0` Warnings, `0` Overfull `\vbox`, `0` Overfull `\hbox`** và kiểm tra trực quan ảnh xuất từng trang.
+- **Biên dịch & Nghiệm thu:** Xóa `.aux` cũ nếu đổi chiều cao thẻ hoặc đổi tọa độ TikZ `remember picture`, biên dịch **3 lượt** `pdflatex -interaction=nonstopmode slides.tex`, kiểm tra `.log` đạt **`0` Errors, `0` Warnings, `0` Overfull `\vbox`, `0` Overfull `\hbox`** và kiểm tra trực quan ảnh xuất từng trang.
 
 ## 2. Quy tắc Nội dung & Đánh số Đề mục (Áp dụng cho mọi đề tài)
 - **Đánh số đề mục linh hoạt theo báo cáo gốc (`main.pdf` / `main.toc`):**
