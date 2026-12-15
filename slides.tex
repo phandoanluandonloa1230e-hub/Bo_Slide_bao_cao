@@ -1,31 +1,38 @@
+% !TEX program = pdflatex
 \documentclass[aspectratio=169,10pt]{beamer}
 
+% --- Encoding & Font (UIT Bright Academic Theme for pdflatex) ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1,T5]{fontenc}
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
+
+% --- Core Packages ---
 \usepackage{graphicx}
-\usepackage{amsmath, amssymb}
+\usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{colortbl}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, calc, shadows}
+\usetikzlibrary{arrows.meta,positioning,calc,shadows}
 \usepackage[most]{tcolorbox}
+\usepackage[open,openlevel=1]{bookmark}
 
-\graphicspath{{figures/}}
+\graphicspath{{figures/}{../figures/}}
 
 \usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 
 % --- Bright Academic Palette ---
-\definecolor{royal}{RGB}{38, 48, 168}        % #2630A8
-\definecolor{deepindigo}{RGB}{29, 34, 130}   % #1D2282
-\definecolor{brightemerald}{RGB}{0, 153, 102}% #009966
-\definecolor{mintgreen}{RGB}{0, 120, 56}     % #007838
-\definecolor{crimsonred}{RGB}{188, 0, 0}     % #BC0000
-\definecolor{skyaccent}{RGB}{0, 119, 182}    % #0077B6
-\definecolor{amberaccent}{RGB}{210, 110, 0}  % #D26E00
+\definecolor{royal}{RGB}{38, 48, 168}         % #2630A8
+\definecolor{deepindigo}{RGB}{29, 34, 130}    % #1D2282
+\definecolor{brightemerald}{RGB}{0, 153, 102} % #009966
+\definecolor{mintgreen}{RGB}{0, 120, 56}      % #007838
+\definecolor{crimsonred}{RGB}{188, 0, 0}      % #BC0000
+\definecolor{skyaccent}{RGB}{0, 119, 182}     % #0077B6
+\definecolor{amberaccent}{RGB}{210, 110, 0}   % #D26E00
 
 \definecolor{lightindigo}{RGB}{238, 240, 248}
 \definecolor{lightmint}{RGB}{234, 244, 238}
@@ -34,6 +41,13 @@
 \definecolor{rowamber}{RGB}{253, 242, 223}
 \definecolor{rowsky}{RGB}{228, 242, 252}
 \definecolor{softgray}{RGB}{110, 115, 130}
+
+% --- Semantic Emphasis Macros ---
+\newcommand{\pos}[1]{\textcolor{skyaccent}{\textbf{#1}}}
+\newcommand{\con}[1]{\textcolor{crimsonred}{\textbf{#1}}}
+\newcommand{\HL}[1]{\textcolor{mintgreen}{\textbf{#1}}}
+\newcommand{\muted}[1]{\textcolor{softgray}{#1}}
+\newcommand{\tOne}[1]{{\fontencoding{T1}\selectfont #1}}
 
 % --- Beamer Colors & Templates ---
 \setbeamercolor{background canvas}{bg=white}
@@ -48,48 +62,76 @@
 \setbeamerfont{frametitle}{series=\bfseries}
 \setbeamertemplate{itemize item}{\color{deepindigo}$\bullet$}
 \setbeamertemplate{itemize subitem}{\color{skyaccent}$\circ$}
+\setbeamertemplate{enumerate item}{\color{deepindigo}\bfseries\insertenumlabel.}
+
+% --- True Justified Alignment Inside Cards & Lists ---
+\setlength{\leftmargini}{1.25em}
+\setlength{\leftmarginii}{1.15em}
+\makeatletter
+\apptocmd{\@listi}{\justifying\emergencystretch=2em}{}{}
+\apptocmd{\@listii}{\justifying\emergencystretch=2em}{}{}
+\makeatother
+\addtobeamertemplate{itemize/enumerate body begin}{}{\justifying\emergencystretch=2em}
+\addtobeamertemplate{itemize/enumerate subbody begin}{}{\justifying\emergencystretch=2em}
+\addtobeamertemplate{itemize item}{}{\justifying}
+\addtobeamertemplate{enumerate item}{}{\justifying}
 
 % --- Equal-Height tcolorbox Cards ---
 \newtcolorbox{indigocard}[2][]{
   colback=lightindigo, colframe=deepindigo, colbacktitle=deepindigo, coltitle=white,
-  fonttitle=\bfseries, arc=3pt, boxrule=0.8pt,
-  left=6pt, right=6pt, top=3pt, bottom=3pt, toprule=1pt,
-  enhanced, drop fuzzy shadow=black!18,
+  fonttitle=\bfseries\small, halign title=flush left, halign=justify,
+  before upper={\justifying\let\raggedright\justifying\emergencystretch=1.5em},
+  arc=3pt, boxrule=0.8pt,
+  boxsep=2.5pt, before skip=2pt, after skip=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, toptitle=2pt, bottomtitle=2pt, toprule=1pt,
+  enhanced, drop fuzzy shadow=black!16,
   title={#2}, #1
 }
 \newtcolorbox{mintcard}[2][]{
   colback=lightmint, colframe=mintgreen, colbacktitle=mintgreen, coltitle=white,
-  fonttitle=\bfseries, arc=3pt, boxrule=0.8pt,
-  left=6pt, right=6pt, top=3pt, bottom=3pt, toprule=1pt,
-  enhanced, drop fuzzy shadow=black!18,
+  fonttitle=\bfseries\small, halign title=flush left, halign=justify,
+  before upper={\justifying\let\raggedright\justifying\emergencystretch=1.5em},
+  arc=3pt, boxrule=0.8pt,
+  boxsep=2.5pt, before skip=2pt, after skip=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, toptitle=2pt, bottomtitle=2pt, toprule=1pt,
+  enhanced, drop fuzzy shadow=black!16,
   title={#2}, #1
 }
 \newtcolorbox{redcard}[2][]{
   colback=lightrose, colframe=crimsonred, colbacktitle=crimsonred, coltitle=white,
-  fonttitle=\bfseries, arc=3pt, boxrule=0.8pt,
-  left=6pt, right=6pt, top=3pt, bottom=3pt, toprule=1pt,
-  enhanced, drop fuzzy shadow=black!18,
+  fonttitle=\bfseries\small, halign title=flush left, halign=justify,
+  before upper={\justifying\let\raggedright\justifying\emergencystretch=1.5em},
+  arc=3pt, boxrule=0.8pt,
+  boxsep=2.5pt, before skip=2pt, after skip=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt, toptitle=2pt, bottomtitle=2pt, toprule=1pt,
+  enhanced, drop fuzzy shadow=black!16,
   title={#2}, #1
 }
 
+% --- Vertically Centered Uniform Bold Frametitle ---
 \setbeamertemplate{frametitle}{%
   \nointerlineskip%
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.92cm,dp=0.28cm,leftskip=0.6cm]{frametitle}%
-    \usebeamerfont{frametitle}\bfseries\large\insertframetitle%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.02cm,dp=0pt,leftskip=0.45cm,rightskip=0.30cm]{frametitle}%
+    \vbox to 1.02cm{%
+      \vfil%
+      \hbox{\usebeamerfont{frametitle}\bfseries\fontsize{11.5}{13.5}\selectfont\strut\insertframetitle}%
+      \vfil%
+    }%
   \end{beamercolorbox}%
 }
 
+% --- 3-Part Footline ---
 \setbeamertemplate{footline}{%
   \leavevmode%
   \hbox{%
     \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.3ex,dp=1ex,center]{author in head/foot}%
-      \color{white}\scriptsize <Tên Sinh Viên> (CNTT -- UIT)
+      \color{white}\scriptsize <Mã lớp> -- Đề tài <X> (UIT)
     \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.38\paperwidth,ht=2.3ex,dp=1ex,center]{title in head/foot}%
+    \begin{beamercolorbox}[wd=.42\paperwidth,ht=2.3ex,dp=1ex,center]{title in head/foot}%
       \color{white}\scriptsize <Tên Đề Tài Rút Gọn>
     \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.3ex,dp=1ex,right]{date in head/foot}%
-      \color{white}\scriptsize TP. HCM, 2026\hspace*{1.2em}\insertframenumber{} / \inserttotalframenumber\hspace*{1em}
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.3ex,dp=1ex,right]{date in head/foot}%
+      \color{white}\scriptsize TP. HCM, 2026\hspace*{1.0em}\insertframenumber{} / \inserttotalframenumber\hspace*{0.9em}
     \end{beamercolorbox}%
   }%
   \vskip0pt%
@@ -121,7 +163,7 @@
     \fill[royal] (current page.north west) rectangle ([yshift=-0.56\paperheight]current page.north east);
     \fill[brightemerald] ([yshift=-0.56\paperheight]current page.north west) rectangle ([yshift=-0.575\paperheight]current page.north east);
 
-    \begin{scope}[shift={([xshift=-2.3cm, yshift=-2.3cm]current page.north east)}, opacity=0.18, white, thick]
+    \begin{scope}[shift={([xshift=-2.3cm, yshift=-2.3cm]current page.north east)}, opacity=0.16, white, thick]
       \draw (0,0) circle (0.35);
       \draw (-1.4,0.8) circle (0.28);
       \draw (1.5,0.9) circle (0.28);
@@ -133,31 +175,32 @@
       \draw (0.25,-0.2) -- (1.15,-0.75);
     \end{scope}
 
-    \node[anchor=west, text=white, font=\footnotesize\bfseries] at ([xshift=1.0cm, yshift=-0.95cm]current page.north west)
+    \node[anchor=west, text=white!95, font=\footnotesize\bfseries] at ([xshift=1.0cm, yshift=-0.95cm]current page.north west)
       {BẢO VỆ ĐỒ ÁN TỐT NGHIỆP \quad $\cdot$ \quad <KHOA / NGÀNH> -- UIT};
 
-    \node[anchor=west, text=white, font=\LARGE\bfseries, text width=12.6cm, align=left] at ([xshift=1.0cm, yshift=-2.45cm]current page.north west)
-      {<TÊN ĐỀ TÀI TIẾNG VIỆT IN HOA>};
+    \node[anchor=west, text=white, font=\Large\bfseries\linespread{1.22}\selectfont, text width=12.6cm, align=left] at ([xshift=1.0cm, yshift=-2.45cm]current page.north west)
+      {<TÊN ĐỀ TÀI TIẾNG VIỆT>};
 
-    \node[anchor=west, text=white!90, font=\normalsize\itshape] at ([xshift=1.0cm, yshift=-4.15cm]current page.north west)
+    \node[anchor=west, text=white!90, font=\normalsize\itshape, text width=12.6cm, align=left] at ([xshift=1.0cm, yshift=-4.05cm]current page.north west)
       {<Phụ đề / Phạm vi thực nghiệm của đề tài>};
 
-    \node[anchor=west, text=skyaccent, font=\small\bfseries] at ([xshift=1.0cm, yshift=-5.85cm]current page.north west)
+    \node[anchor=base west, text=skyaccent, font=\small\bfseries] at ([xshift=1.0cm, yshift=-5.88cm]current page.north west)
       {NHÓM SINH VIÊN THỰC HIỆN};
-    \draw[skyaccent!45, thick] ([xshift=1.0cm, yshift=-6.1cm]current page.north west) -- ([xshift=7.2cm, yshift=-6.1cm]current page.north west);
+    \draw[skyaccent!45, thick] ([xshift=1.0cm, yshift=-6.05cm]current page.north west) -- ([xshift=7.4cm, yshift=-6.05cm]current page.north west);
 
-    \node[anchor=west, text=black!85, font=\normalsize\bfseries] at ([xshift=1.0cm, yshift=-6.65cm]current page.north west) {<Họ và tên Sinh viên 1>};
-    \node[anchor=west, text=softgray, font=\normalsize] at ([xshift=4.8cm, yshift=-6.65cm]current page.north west) {MSSV: <MSSV 1>};
+    \node[anchor=base west, text=black!85, font=\normalsize\bfseries] at ([xshift=1.0cm, yshift=-6.60cm]current page.north west) {<Họ và tên Sinh viên 1>};
+    \node[anchor=base west, text=softgray, font=\small] at ([xshift=5.0cm, yshift=-6.60cm]current page.north west) {MSSV: <MSSV 1>};
 
-    \node[anchor=west, text=black!85, font=\normalsize\bfseries] at ([xshift=1.0cm, yshift=-7.25cm]current page.north west) {<Họ và tên Sinh viên 2>};
-    \node[anchor=west, text=softgray, font=\normalsize] at ([xshift=4.8cm, yshift=-7.25cm]current page.north west) {MSSV: <MSSV 2>};
+    \node[anchor=base west, text=black!85, font=\normalsize\bfseries] at ([xshift=1.0cm, yshift=-7.18cm]current page.north west) {<Họ và tên Sinh viên 2>};
+    \node[anchor=base west, text=softgray, font=\small] at ([xshift=5.0cm, yshift=-7.18cm]current page.north west) {MSSV: <MSSV 2>};
 
-    \node[anchor=west, text=brightemerald, font=\small\bfseries] at ([xshift=8.6cm, yshift=-5.85cm]current page.north west)
+    \node[anchor=base west, text=brightemerald, font=\small\bfseries] at ([xshift=8.4cm, yshift=-5.88cm]current page.north west)
       {GIẢNG VIÊN HƯỚNG DẪN};
-    \draw[brightemerald!45, thick] ([xshift=8.6cm, yshift=-6.1cm]current page.north west) -- ([xshift=14.6cm, yshift=-6.1cm]current page.north west);
+    \draw[brightemerald!45, thick] ([xshift=8.4cm, yshift=-6.05cm]current page.north west) -- ([xshift=15.0cm, yshift=-6.05cm]current page.north west);
 
-    \node[anchor=west, text=black!85, font=\normalsize\bfseries] at ([xshift=8.6cm, yshift=-6.65cm]current page.north west) {<Học vị. Họ tên GVHD>};
-    \node[anchor=west, text=softgray, font=\small] at ([xshift=8.6cm, yshift=-7.25cm]current page.north west) {TP. Hồ Chí Minh, 2026};
+    \node[anchor=base west, text=black!85, font=\normalsize\bfseries] at ([xshift=8.4cm, yshift=-6.60cm]current page.north west) {<Học vị. Họ tên GVHD>};
+    \node[anchor=base west, text=black!75, font=\footnotesize] at ([xshift=8.4cm, yshift=-7.18cm]current page.north west) {Trường Đại học Công nghệ Thông tin -- ĐHQG-HCM};
+    \node[anchor=base west, text=softgray, font=\small] at ([xshift=8.4cm, yshift=-7.76cm]current page.north west) {Thành phố Hồ Chí Minh, 2026};
   \end{tikzpicture}
 \end{frame}
 
@@ -165,8 +208,8 @@
 % SLIDE 2: NỘI DUNG TRÌNH BÀY
 % ==============================================================================
 \begin{frame}{Nội dung trình bày (theo cấu trúc 6 chương)}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
       \begin{indigocard}[equal height group=outline]{Phần 1 -- Mở đầu, Nghiên cứu \& Dữ liệu}
         \begin{itemize}
           \item \textbf{Chương 1. Giới thiệu vấn đề:} Bối cảnh, mục tiêu và đóng góp chính.
@@ -175,7 +218,7 @@
         \end{itemize}
       \end{indigocard}
     \end{column}
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.485\textwidth}
       \begin{mintcard}[equal height group=outline]{Phần 2 -- Lý thuyết, Thực nghiệm \& Kết luận}
         \begin{itemize}
           \item \textbf{Chương 4. Cơ sở lý thuyết:} Mô hình toán học, kiến trúc và siêu tham số.
@@ -193,8 +236,8 @@
 \section{Chương 1. Giới thiệu vấn đề}
 
 \begin{frame}{1.1 \& 1.2. Đặt vấn đề, Mục tiêu và Đóng góp chính}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
       \begin{redcard}[equal height group=ch1]{1.1. Đặt vấn đề \& Thách thức}
         \begin{itemize}
           \item Nêu rõ bối cảnh thực tế và khó khăn cốt lõi của bài toán.
@@ -203,7 +246,7 @@
         \end{itemize}
       \end{redcard}
     \end{column}
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.485\textwidth}
       \begin{mintcard}[equal height group=ch1]{1.2. Mục tiêu và Đóng góp chính}
         \begin{itemize}
           \item Xây dựng quy trình xử lý chuẩn xác, chống rò rỉ dữ liệu.
@@ -223,8 +266,10 @@
 \begin{frame}{2.1 -- 2.3. Tổng quan nghiên cứu liên quan \& Định vị giải pháp}
   \centering
   {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
-  \begin{tabular}{@{}p{3.5cm} p{3.5cm} p{3.2cm} p{3.2cm}@{}}
+  \noindent\resizebox{\textwidth}{!}{%
+  \begin{tabular}{p{3.5cm} p{3.5cm} p{3.2cm} p{3.2cm}}
     \toprule
+    \rowcolor{lightindigo}
     \textbf{Hướng tiếp cận / Công trình} & \textbf{Cơ chế chính} & \textbf{Ưu điểm} & \textbf{Hạn chế} \\
     \midrule
     Phương pháp truyền thống & <Mô tả ngắn> & <Ưu điểm> & <Hạn chế> \\
@@ -232,7 +277,7 @@
     \rowcolor{rowsky}
     \textbf{Phương pháp đề xuất} & \textbf{<Cơ chế đề xuất>} & \textbf{<Ưu điểm nổi bật>} & \textbf{<Phạm vi giới hạn>} \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}}}
 \end{frame}
 
 % ==============================================================================
@@ -241,8 +286,8 @@
 \section{Chương 3. Dữ liệu / Yêu cầu hệ thống}
 
 \begin{frame}{3.1 \& 3.2. Tổng quan Dữ liệu / Yêu cầu \& Tiền xử lý}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
       \begin{indigocard}[equal height group=ch3]{3.1. Tổng quan Dữ liệu / Yêu cầu}
         \begin{itemize}
           \item Mô tả nguồn dữ liệu, quy mô mẫu hoặc yêu cầu hệ thống.
@@ -251,7 +296,7 @@
         \end{itemize}
       \end{indigocard}
     \end{column}
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.485\textwidth}
       \begin{mintcard}[equal height group=ch3]{3.2. Minh họa trực quan đầu vào}
         \begin{itemize}
           \item Lấy 1 ví dụ thực tế từ dữ liệu thô hoặc luồng nghiệp vụ.
@@ -270,25 +315,28 @@
 
 \begin{frame}{4.4. Kiến trúc tổng thể hệ thống đề xuất}
   \centering
-  \resizebox{0.96\textwidth}{!}{%
+  \noindent\resizebox{\textwidth}{!}{%
   \begin{tikzpicture}[
-      node distance=0.6cm,
-      box/.style={draw=deepindigo, thick, rounded corners=5pt, align=center, font=\small, inner sep=7pt, minimum height=1.7cm, fill=lightindigo, drop shadow={opacity=0.18}},
-      arr/.style={->, >=latex, very thick, draw=royal}
+      node distance=0.55cm,
+      box/.style={draw=deepindigo, thick, rounded corners=5pt, align=center, font=\small, inner sep=7pt, text width=3.35cm, minimum height=1.75cm, fill=lightindigo, drop shadow={opacity=0.16}},
+      arr/.style={-{Stealth[length=5.5pt]}, very thick, draw=royal}
   ]
-      \node[box, text width=3.2cm] (s1) {\textbf{1. Tiền xử lý}\\Làm sạch dữ liệu\\Chuẩn hóa đặc trưng};
-      \node[box, text width=3.5cm, fill=lightmint, draw=mintgreen, right=0.6cm of s1] (s2) {\textbf{2. Trích xuất / Mã hóa}\\Biểu diễn đầu vào\\Chống rò rỉ dữ liệu};
-      \node[box, text width=3.4cm, right=0.6cm of s2] (s3) {\textbf{3. Mô hình học}\\Huấn luyện \& Tuning\\Early Stopping};
-      \node[box, text width=3.2cm, fill=rowamber, draw=amberaccent, right=0.6cm of s3] (s4) {\textbf{4. Đánh giá \& XAI}\\Kiểm định tập Test\\Giải thích kết quả};
+      \node[box] (s1) {\textbf{1. Tiền xử lý}\\Làm sạch dữ liệu\\Chuẩn hóa đặc trưng};
+      \node[box, fill=lightmint, draw=mintgreen, right=of s1] (s2) {\textbf{2. Trích xuất / Mã hóa}\\Biểu diễn đầu vào\\Chống rò rỉ dữ liệu};
+      \node[box, right=of s2] (s3) {\textbf{3. Mô hình học}\\Huấn luyện \& Tuning\\Early Stopping};
+      \node[box, fill=rowamber, draw=amberaccent, right=of s3] (s4) {\textbf{4. Đánh giá \& XAI}\\Kiểm định tập Test\\Giải thích kết quả};
 
       \draw[arr] (s1.east) -- (s2.west);
       \draw[arr] (s2.east) -- (s3.west);
       \draw[arr] (s3.east) -- (s4.west);
 
-      \node[below=0.35cm of s2, font=\footnotesize\itshape, text=mintgreen, text width=3.5cm, align=center] (n2) {Ghi chú kỹ thuật bước 2\\(không tràn chữ)};
-      \draw[->, >=latex, dashed, thick, mintgreen] (n2.north) -- (s2.south);
-      \node[below=0.35cm of s3, font=\footnotesize\itshape, text=deepindigo, text width=3.4cm, align=center] (n3) {Ghi chú kỹ thuật bước 3\\(tách biệt rõ ràng)};
-      \draw[->, >=latex, dashed, thick, deepindigo] (n3.north) -- (s3.south);
+      \node[below=0.35cm of s2, font=\footnotesize\itshape, text=mintgreen, text width=3.35cm, align=center] (n2) {Ghi chú kỹ thuật bước 2\\(không tràn chữ)};
+      \draw[-{Stealth[length=4.5pt]}, dashed, thick, mintgreen] (n2.north) -- (s2.south);
+      \node[below=0.35cm of s3, font=\footnotesize\itshape, text=deepindigo, text width=3.35cm, align=center] (n3) {Ghi chú kỹ thuật bước 3\\(tách biệt rõ ràng)};
+      \draw[-{Stealth[length=4.5pt]}, dashed, thick, deepindigo] (n3.north) -- (s3.south);
+
+      \pgfresetboundingbox
+      \path[use as bounding box] ([xshift=-0.6pt,yshift=-1.45cm]s1.south west) rectangle ([xshift=0.6pt,yshift=0.6pt]s4.north east);
   \end{tikzpicture}%
   }
 \end{frame}
@@ -300,9 +348,11 @@
 
 \begin{frame}{5.1 \& 5.2. Kết quả thực nghiệm / kiểm thử \& Đối sánh}
   \centering
-  {\small\renewcommand{\arraystretch}{1.22}
-  \begin{tabular}{@{}l c c c c@{}}
+  {\small\renewcommand{\arraystretch}{1.18}
+  \noindent\resizebox{\textwidth}{!}{%
+  \begin{tabular}{l c c c c}
     \toprule
+    \rowcolor{lightindigo}
     \textbf{Giải pháp / Mô hình} & \textbf{Tiêu chí 1} & \textbf{Tiêu chí 2} & \textbf{Tiêu chí 3} & \textbf{Hiệu năng} \\
     \midrule
     Giải pháp cơ sở (Baseline) & -- & -- & -- & -- \\
@@ -310,11 +360,11 @@
     \rowcolor{rowmint}
     \textbf{Giải pháp đề xuất} & \textbf{--} & \textbf{--} & \textbf{--} & \textbf{--} \\
     \bottomrule
-  \end{tabular}}
-  \vspace{0.25cm}
-  \begin{block}{Lưu ý trình bày Chương 5 (tùy theo đề tài)}
-    Bổ sung các slide chi tiết về: (1) Môi trường triển khai \& tài nguyên; (2) Kịch bản kiểm thử / tinh chỉnh tham số; (3) Biểu đồ kết quả \& đối sánh định lượng; (4) Phân tích trường hợp biên / giải thích kết quả.
-  \end{block}
+  \end{tabular}}}
+  \vspace{0.35cm}
+  \begin{indigocard}{Lưu ý trình bày Chương 5 (tùy theo đề tài)}
+    \small Bổ sung các slide chi tiết về: (1) Môi trường triển khai \& tài nguyên; (2) Kịch bản kiểm thử / tinh chỉnh tham số; (3) Biểu đồ kết quả \& đối sánh định lượng; (4) Phân tích trường hợp biên / giải thích kết quả.
+  \end{indigocard}
 \end{frame}
 
 % ==============================================================================
@@ -323,8 +373,8 @@
 \section{Chương 6. Kết luận và Hướng phát triển}
 
 \begin{frame}{6.1 -- 6.3. Kết luận, Hạn chế và Hướng phát triển}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
       \begin{redcard}[equal height group=ch6]{6.2. Hạn chế còn tồn tại}
         \begin{itemize}
           \item Hạn chế 1 về cấu trúc dữ liệu / độ trễ.
@@ -332,7 +382,7 @@
         \end{itemize}
       \end{redcard}
     \end{column}
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.485\textwidth}
       \begin{mintcard}[equal height group=ch6]{6.1 \& 6.3. Kết luận \& Hướng phát triển}
         \begin{itemize}
           \item Tổng kết thành tựu cốt lõi đạt được.
@@ -351,25 +401,43 @@
     \fill[royal] (current page.north west) rectangle ([yshift=-0.58\paperheight]current page.north east);
     \fill[brightemerald] ([yshift=-0.58\paperheight]current page.north west) rectangle ([yshift=-0.595\paperheight]current page.north east);
 
-    \node[anchor=center, text=white, font=\small\bfseries] at ([yshift=-1.4cm]current page.north)
+    \begin{scope}[shift={([xshift=-2.1cm, yshift=-2.5cm]current page.north east)}, opacity=0.14, white, thick]
+      \draw (0,0) circle (0.34);
+      \draw (-1.3,0.75) circle (0.26);
+      \draw (1.35,0.85) circle (0.26);
+      \draw (-1.45,-0.65) circle (0.26);
+      \draw (1.25,-0.8) circle (0.26);
+      \draw (0.24,0.18) -- (1.12,0.72);
+      \draw (-0.24,0.18) -- (-1.06,0.62);
+      \draw (-0.26,-0.14) -- (-1.20,-0.54);
+      \draw (0.24,-0.18) -- (1.03,-0.68);
+    \end{scope}
+
+    \node[anchor=center, text=white!95, font=\footnotesize\bfseries] at ([yshift=-1.35cm]current page.north)
       {ĐỒ ÁN TỐT NGHIỆP -- UIT \quad $\cdot$ \quad <TÊN ĐỀ TÀI RÚT GỌN>};
 
-    \node[anchor=center, text=white, font=\Huge\bfseries] at ([yshift=-2.95cm]current page.north)
+    \node[anchor=center, text=white, font=\LARGE\bfseries] at ([yshift=-2.85cm]current page.north)
       {Cảm ơn quý thầy cô đã lắng nghe!};
 
-    \fill[brightemerald] ([xshift=-1.8cm, yshift=-3.9cm]current page.north) rectangle ([xshift=1.8cm, yshift=-3.96cm]current page.north);
+    \fill[brightemerald] ([xshift=-1.8cm, yshift=-3.75cm]current page.north) rectangle ([xshift=1.8cm, yshift=-3.81cm]current page.north);
 
-    \node[anchor=center, text=skyaccent, font=\small\bfseries] at ([yshift=-6.0cm]current page.north)
+    \node[anchor=base west, text=skyaccent, font=\small\bfseries] at ([xshift=1.0cm, yshift=-6.00cm]current page.north west)
       {NHÓM SINH VIÊN THỰC HIỆN};
+    \draw[skyaccent!45, thick] ([xshift=1.0cm, yshift=-6.17cm]current page.north west) -- ([xshift=7.4cm, yshift=-6.17cm]current page.north west);
 
-    \node[anchor=center, text=black!85, font=\normalsize\bfseries] at ([xshift=-3.5cm, yshift=-6.75cm]current page.north) {<Sinh viên 1>};
-    \node[anchor=center, text=softgray, font=\small] at ([xshift=-3.5cm, yshift=-7.25cm]current page.north) {MSSV: <MSSV 1>};
+    \node[anchor=base west, text=black!85, font=\normalsize\bfseries] at ([xshift=1.0cm, yshift=-6.72cm]current page.north west) {<Sinh viên 1>};
+    \node[anchor=base west, text=softgray, font=\small] at ([xshift=5.0cm, yshift=-6.72cm]current page.north west) {MSSV: <MSSV 1>};
 
-    \node[anchor=center, text=black!85, font=\normalsize\bfseries] at ([xshift=0cm, yshift=-6.75cm]current page.north) {<Sinh viên 2>};
-    \node[anchor=center, text=softgray, font=\small] at ([xshift=0cm, yshift=-7.25cm]current page.north) {MSSV: <MSSV 2>};
+    \node[anchor=base west, text=black!85, font=\normalsize\bfseries] at ([xshift=1.0cm, yshift=-7.27cm]current page.north west) {<Sinh viên 2>};
+    \node[anchor=base west, text=softgray, font=\small] at ([xshift=5.0cm, yshift=-7.27cm]current page.north west) {MSSV: <MSSV 2>};
 
-    \node[anchor=center, text=black!85, font=\normalsize\bfseries] at ([xshift=3.8cm, yshift=-6.75cm]current page.north) {GVHD: <Họ tên GVHD>};
-    \node[anchor=center, text=softgray, font=\small] at ([xshift=3.8cm, yshift=-7.25cm]current page.north) {TP. Hồ Chí Minh, 2026};
+    \node[anchor=base west, text=brightemerald, font=\small\bfseries] at ([xshift=8.4cm, yshift=-6.00cm]current page.north west)
+      {GIẢNG VIÊN HƯỚNG DẪN};
+    \draw[brightemerald!45, thick] ([xshift=8.4cm, yshift=-6.17cm]current page.north west) -- ([xshift=15.0cm, yshift=-6.17cm]current page.north west);
+
+    \node[anchor=base west, text=black!85, font=\normalsize\bfseries] at ([xshift=8.4cm, yshift=-6.72cm]current page.north west) {<Học vị. Họ tên GVHD>};
+    \node[anchor=base west, text=black!75, font=\footnotesize] at ([xshift=8.4cm, yshift=-7.27cm]current page.north west) {Trường Đại học Công nghệ Thông tin -- ĐHQG-HCM};
+    \node[anchor=base west, text=softgray, font=\small] at ([xshift=8.4cm, yshift=-7.82cm]current page.north west) {Thành phố Hồ Chí Minh, 2026};
   \end{tikzpicture}
 \end{frame}
 
