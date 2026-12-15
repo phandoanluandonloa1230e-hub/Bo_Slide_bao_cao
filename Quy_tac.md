@@ -76,7 +76,8 @@ Tài liệu tổng hợp đầy đủ các quy chuẩn về **kỹ thuật biên
 ## 4. Trang bìa, Trang chuyển mục & Trang Cảm ơn
 
 - **Trang bìa & Trang Cảm ơn (bố cục 2 tầng):**
-  - Nửa trên (`56%`–`58%` chiều cao): Nền `royal`, chữ trắng in đậm, watermark đồ thị mờ (`opacity=0.14–0.16`) bên góc phải, dải phân cách xanh ngọc `brightemerald`.
+  - Nửa trên (`56%`–`58%` chiều cao): Nền `royal`, chữ trắng in đậm, watermark đồ thị mờ (`opacity=0.13–0.16`) bên góc phải, dải phân cách xanh ngọc `brightemerald`.
+  - **Tiêu đề chính đề tài trên trang bìa:** Bắt buộc viết **IN HOA toàn bộ**, cỡ chữ to nổi bật (`\fontsize{17}{22}\selectfont\bfseries` hoặc tương đương), ngắt dòng cân đối 2–3 dòng đều nhau (không để rớt lẻ 1 từ sang dòng mới) và không đè lên watermark đồ thị.
   - Dòng tên môn học / mã lớp trên trang bìa phải cùng font và cùng độ đậm toàn dòng (không bọc mã lớp trong `\texttt{...}`).
   - Nửa dưới (`42%`–`44%` chiều cao): Nền trắng chia 2 cột `NHÓM SINH VIÊN THỰC HIỆN` (trái) và `GIẢNG VIÊN HƯỚNG DẪN` (phải).
   - **Căn thẳng cùng đường cơ sở:** Bắt buộc dùng `anchor=base west` cho tất cả các node chữ ở nửa dưới để hai cột trái–phải thẳng tắp trên cùng một đường baseline bất kể dấu tiếng Việt trên/dưới.
@@ -114,8 +115,9 @@ Tài liệu tổng hợp đầy đủ các quy chuẩn về **kỹ thuật biên
   - Bố cục 2 cột cạnh nhau luôn chia đều `0.485\textwidth` mỗi cột (tránh lệch tỷ lệ như `0.44` vs `0.53` hay `0.52` vs `0.45`).
   - Dùng `equal height group=<nhóm>` hoặc cố định `height=<X>cm` khi cần đồng bộ chính xác 4 ô trong lưới 2×2 hoặc khóa chiều cao tuyệt đối giữa 2 thẻ.
   - Khi slide có hàng trên (biểu đồ + bảng) và hàng dưới (2 thẻ nhận xét), tách riêng hàng dưới thành một khối `columns` độc lập (`0.485\textwidth` × 2 + `equal height group`) để 2 thẻ dưới bằng nhau và nằm cùng một hàng ngang.
-- **Thanh tiêu đề màu đậm của 2 thẻ cạnh nhau phải bằng nhau về kích thước:**
-  - Tránh tình trạng thẻ trái có tiêu đề 2 dòng còn thẻ phải chỉ 1 dòng làm lệch chiều cao thanh màu đậm; điều chỉnh `fonttitle` đồng bộ cho cả 2 thẻ để hai thanh tiêu đề nằm cùng số dòng và cao bằng nhau tuyệt đối.
+- **Thanh tiêu đề màu đậm của 2 thẻ cạnh nhau phải to rõ và bằng nhau về kích thước:**
+  - Không thu nhỏ cỡ chữ tiêu đề thẻ quá mức chỉ để ép thành 1 dòng; giữ cỡ chữ tiêu đề thẻ to rõ (`\bfseries\small` trở lên) và không dùng `\texttt{...}` bên trong tiêu đề thẻ để đảm bảo đồng nhất 1 font in đậm.
+  - Khi hai thẻ cạnh nhau có tiêu đề dài ngắn khác nhau (1 dòng vs 2 dòng), bọc cả hai tiêu đề bằng `\parbox[c][2.25\baselineskip][c]{\linewidth}{\raggedright ...}` để hai thanh tiêu đề màu đậm luôn cao bằng nhau tuyệt đối và căn giữa dọc.
 - **Không để dòng chữ lẻ loi lòi ra ngoài lưới khung:**
   - Nếu có dòng tiêu đề phụ hoặc dòng nhận xét đi kèm lưới 2×2, đưa vào một thanh tổng kết toàn chiều ngang (`\textwidth`, nền pastel nhẹ) chạy đều phía dưới lưới 2×2 để toàn trang đối xứng hoàn toàn.
 - **Đồng nhất kích thước các ô trong sơ đồ TikZ:**
