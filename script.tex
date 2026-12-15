@@ -1,0 +1,233 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage[top=1.6cm,bottom=1.6cm,left=1.75cm,right=1.75cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,ragged2e}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[open,openlevel=1]{bookmark}
+
+\definecolor{uitnavy}{HTML}{1D2282}
+\definecolor{royal}{HTML}{2630A8}
+\definecolor{sp1blue}{HTML}{0077B6}
+\definecolor{sp2green}{HTML}{007838}
+\definecolor{sp3orange}{HTML}{C24E00}
+\definecolor{softbg}{HTML}{F4F6FB}
+\definecolor{explainbg}{HTML}{F7F8FC}
+\definecolor{leadbg}{HTML}{EEF7F3}
+\definecolor{mutedgray}{HTML}{555B6E}
+
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=uitnavy,
+  urlcolor=sp1blue,
+  pdftitle={Mẫu Kịch bản Thuyết trình \& Giải thích Chi tiết (UIT)}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{mutedgray}Kịch bản Thuyết trình Mẫu -- Đề tài <X> (\texttt{<MÃ LỚP>})}
+\fancyhead[R]{\footnotesize\sffamily\color{mutedgray}Dễ hiểu cho người mới \textbar{} Đủ 3 tầng mỗi slide}
+\fancyfoot[C]{\small\sffamily Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\newcommand{\cue}[1]{{\sffamily\itshape\color{mutedgray}[#1]}}
+\newcommand{\coverbadge}{{\sffamily\scriptsize\bfseries\colorbox{sp1blue!14}{\textcolor{sp1blue}{TRANG MỞ PHẦN}}}}
+\newcommand{\quickbadge}{{\sffamily\scriptsize\bfseries\colorbox{sp3orange!14}{\textcolor{sp3orange}{LƯỚT NHANH}}}}
+
+\newcommand{\lead}[2]{%
+  \par\vspace{3pt}%
+  \begin{tcolorbox}[
+    colback=leadbg, colframe=sp2green!55,
+    boxrule=0.4pt, leftrule=2.5pt, arc=2pt,
+    top=2.8pt, bottom=2.8pt, left=6.5pt, right=6.5pt,
+    before skip=2pt, after skip=2pt,
+    fontupper=\small\linespread{1.15}\selectfont,
+    before upper={\justifying\setlength{\parindent}{0pt}}
+  ]
+    {\sffamily\bfseries\color{sp2green} $\Rightarrow$ #1:} #2
+  \end{tcolorbox}%
+}
+
+\newtcolorbox{slidebox}[4][]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=#2,
+  boxrule=0.8pt,
+  leftrule=3.5pt,
+  arc=3pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=6.5pt, after skip=6.5pt,
+  title={\sffamily\bfseries\small #3 \hfill {\scriptsize\normalfont #4}},
+  colbacktitle=#2!10,
+  coltitle=#2!90!black,
+  fontupper=\normalsize\linespread{1.17}\selectfont,
+  before upper={\justifying\setlength{\parindent}{0pt}\setlength{\parskip}{3.2pt}},
+  #1
+}
+
+\newtcolorbox{explainbox}[1]{
+  enhanced,
+  breakable,
+  colback=explainbg,
+  colframe=uitnavy!40,
+  boxrule=0.45pt,
+  leftrule=2.4pt,
+  arc=2pt,
+  top=3.5pt, bottom=3.5pt, left=6.5pt, right=6.5pt,
+  before skip=3.5pt, after skip=1pt,
+  title={\sffamily\bfseries\footnotesize\color{uitnavy} Giải thích chi tiết từ ngữ, ký hiệu, công thức \& đơn vị -- #1},
+  colbacktitle=uitnavy!9,
+  fontupper=\footnotesize\linespread{1.16}\selectfont,
+  before upper={\justifying\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}}
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\sffamily\bfseries\color{uitnavy} KỊCH BẢN THUYẾT TRÌNH \& TỪ ĐIỂN GIẢI THÍCH CHI TIẾT (BẢN MẪU)}\\[0.2em]
+  {\normalsize\sffamily\bfseries TÊN ĐỀ TÀI TIẾNG VIỆT IN HOA CỦA BẠN}\\[0.15em]
+  {\small\itshape Phụ đề / Phạm vi thực nghiệm của đề tài}\\[0.38em]
+  {\small Môn học: \textbf{<Tên Môn học>} (\texttt{<MÃ LỚP>}) \quad\textbullet\quad GVHD: \textbf{<Học vị. Họ tên GVHD>}}\\
+  {\small Nhóm sinh viên: \textbf{<Sinh viên 1>} (<MSSV 1>) \;\textbullet\; \textbf{<Sinh viên 2>} (<MSSV 2>) \;\textbullet\; \textbf{<Sinh viên 3>} (<MSSV 3>)}
+\end{center}
+
+\vspace{0.08em}
+\begin{tcolorbox}[colback=softbg,colframe=uitnavy!45,boxrule=0.6pt,arc=3pt,top=4.5pt,bottom=4.5pt,left=8pt,right=8pt,before upper={\justifying\setlength{\parindent}{0pt}}]
+  \small\sffamily
+  \textbf{Cấu trúc chuẩn 3 tầng cho mỗi slide (áp dụng quy tắc tại \texttt{script.md}):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1.2pt,topsep=1.8pt]
+    \item \textbf{Tầng 1 -- Lời thuyết trình chính:} Ngắn gọn đúng thời gian quy định, diễn đạt đơn giản cho người mới, không bỏ sót bất kỳ chữ, số liệu, bảng, hình hay công thức nào trên slide.
+    \item \textbf{Tầng 2 -- Hộp xanh lá (\texttt{$\Rightarrow$ Dẫn sang Slide tiếp theo}):} Câu dẫn nhân -- quả kết nối mượt mà từ slide hiện tại sang slide kế tiếp.
+    \item \textbf{Tầng 3 -- Hộp xanh tím (\texttt{Giải thích chi tiết -- Slide X}):} Bắt buộc có đủ ở 100\% các trang, giải nghĩa cặn kẽ từng thuật ngữ, mã viết tắt, ký hiệu toán học, công thức và đơn vị đo.
+  \end{itemize}
+\end{tcolorbox}
+
+\begin{center}
+  \small\sffamily
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}l c c >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \rowcolor{uitnavy!10}
+    \textbf{Người nói} & \textbf{Phụ trách} & \textbf{Thời lượng} & \textbf{Mạch nội dung \& Điểm chuyển lời} \\
+    \midrule
+    \textcolor{sp1blue}{\textbf{Người nói 1}} & Slide 1 $\to$ 4 & $\sim$3 phút 30 & Trang bìa, Nội dung trình bày, Mở đầu Chương 1 \& Đặt vấn đề. \textbf{Chuyển Người nói 2}. \\
+    \textcolor{sp2green}{\textbf{Người nói 2}} & Slide 5 $\to$ 10 & $\sim$4 phút 30 & Nghiên cứu liên quan, Dữ liệu / Yêu cầu hệ thống \& Cơ sở lý thuyết. \textbf{Chuyển Người nói 3}. \\
+    \textcolor{sp3orange}{\textbf{Người nói 3}} & Slide 11 $\to$ 15 & $\sim$6 phút 00 & Thực nghiệm, Đánh giá đối sánh, Kết luận, Hạn chế \& Trang Cám ơn. \textbf{Giới thiệu thành viên demo Code}. \\
+    \textcolor{uitnavy}{\textbf{Demo Code}} & Mã nguồn & $\sim$5 phút & Trình bày chi tiết mã nguồn, quy trình chạy thực nghiệm và đối chiếu kết quả thực tế. \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+% ==============================================================================
+% PHẦN 1: MẪU NGƯỜI NÓI 1 (MÀU XANH DƯƠNG)
+% ==============================================================================
+\pdfbookmark[1]{Phần 1: Mở đầu \& Đặt vấn đề (Người nói 1)}{sec1}
+\section*{\sffamily\color{sp1blue} PHẦN 1: MỞ ĐẦU \& ĐẶT VẤN ĐỀ (Mẫu Người nói 1 -- Màu xanh dương)}
+
+\begin{slidebox}{sp1blue}{Slide 1: Trang bìa \quickbadge}{Người nói 1 \textbar{} $\sim$15 giây}
+Em xin kính chào Thầy/Cô <Tên GVHD> và các bạn. Nhóm em gồm <Tên các thành viên>. Hôm nay, trong môn \emph{<Tên môn học>} (lớp \texttt{<MÃ LỚP>}), nhóm xin trình bày đề tài: \textbf{``<Tên đề tài tiếng Việt>''}, tập trung vào <phạm vi thực nghiệm chính>.
+\lead{Dẫn sang Slide 2}{Để mọi người dễ hình dung lộ trình báo cáo, em xin điểm nhanh cấu trúc trình bày gồm 6 chương ở Slide 2.}
+\begin{explainbox}{Slide 1}
+\begin{itemize}[leftmargin=1.3em,itemsep=1.1pt,topsep=1pt]
+  \item \textbf{\texttt{<MÃ LỚP>} \& UIT:} Mã lớp học phần tại Trường Đại học Công nghệ Thông tin -- ĐHQG-HCM; \textbf{MSSV} là Mã số sinh viên.
+  \item \textbf{Thuật ngữ chính trên tiêu đề:} Giải nghĩa ngắn gọn 1--2 câu dễ hiểu khái niệm cốt lõi nhất xuất hiện ngay trên tên đề tài cho người nghe chưa biết gì.
+\end{itemize}
+\end{explainbox}
+\end{slidebox}
+
+\begin{slidebox}{sp1blue}{Slide 3: Mở đầu Chương 01 -- Giới thiệu vấn đề \coverbadge}{Người nói 1 \textbar{} $\sim$12 giây}
+\cue{Trang mở Chương 01}
+Chương 1 gồm 2 nội dung chính: (1.1) Đặt vấn đề và các thách thức thực tế của bài toán, và (1.2) Mục tiêu nghiên cứu cùng các đóng góp chính của nhóm.
+\lead{Dẫn sang Slide 4}{Hãy bắt đầu ngay với câu hỏi cốt lõi ở mục 1.1: vì sao các phương pháp cũ vẫn chưa giải quyết trọn vẹn bài toán này?}
+\begin{explainbox}{Slide 3}
+\begin{itemize}[leftmargin=1.3em,itemsep=1.1pt,topsep=1pt]
+  \item \textbf{Đặt vấn đề (1.1):} Nêu rõ lý do thực tế khiến bài toán cần được giải quyết và hạn chế của cách làm truyền thống.
+  \item \textbf{Mục tiêu \& Đóng góp (1.2):} Cam kết những kết quả cụ thể mà nhóm đạt được để khắc phục hạn chế trên.
+\end{itemize}
+\end{explainbox}
+\end{slidebox}
+
+% ==============================================================================
+% PHẦN 2: MẪU NGƯỜI NÓI 2 (MÀU XANH LÁ -- CÓ CÔNG THỨC TOÁN HỌC)
+% ==============================================================================
+\pdfbookmark[1]{Phần 2: Cơ sở lý thuyết \& Kiến trúc (Người nói 2)}{sec2}
+\section*{\sffamily\color{sp2green} PHẦN 2: CƠ SỞ LÝ THUYẾT \& KIẾN TRÚC (Mẫu Người nói 2 -- Màu xanh lá)}
+
+\begin{slidebox}{sp2green}{Slide 10 (Mục 4.4): Kiến trúc tổng thể \& Công thức minh họa}{Người nói 2 \textbar{} $\sim$1 phút 00}
+\cue{Chỉ lưu đồ kiến trúc 4 bước từ trái sang phải}
+Em cảm ơn \textbf{Người nói 1}. Trên Slide 10 là kiến trúc tổng thể 4 bước của hệ thống đề xuất: (1) Tiền xử lý làm sạch và chuẩn hóa dữ liệu; (2) Trích xuất / Mã hóa đầu vào đảm bảo không rò rỉ dữ liệu; (3) Huấn luyện mô hình kèm tinh chỉnh siêu tham số; và (4) Đánh giá trên tập kiểm tra độc lập kèm giải thích kết quả.
+
+Ví dụ với công thức chuẩn hóa trọng số \texttt{Softmax} minh họa cho cách giải thích ký hiệu:
+\[
+  \alpha_{ij} = \frac{\exp(e_{ij})}{\sum_{k \in \mathcal{N}(i) \cup \{i\}} \exp(e_{ik})}.
+\]
+Hiểu đơn giản, ta lấy hàm mũ $\exp$ của từng điểm $e_{ij}$ rồi chia cho tổng điểm của toàn bộ hàng xóm $k$ kèm chính nút $i$, giúp đổi điểm thô sang tỷ lệ phần trăm từ 0 đến 1 có tổng đúng bằng 1.
+\lead{Chuyển sang Slide 11 \& Người nói 3}{Kiến trúc mô hình đã sẵn sàng. Tiếp theo, nhóm thiết kế kịch bản thực nghiệm và thu được kết quả đối sánh ra sao? Em xin mời \textbf{Người nói 3} tiếp tục Phần 3.}
+\begin{explainbox}{Slide 10}
+\begin{itemize}[leftmargin=1.3em,itemsep=1.1pt,topsep=1pt]
+  \item \textbf{Ký hiệu $\alpha_{ij}$ (đọc là ``an-pha i j''):} Trọng số chú ý nằm trong khoảng $(0, 1)$, có tổng bằng 1 (không đơn vị).
+  \item \textbf{Ký hiệu $e_{ij}$, $\exp(\cdot)$ \& $\sum$:} $e_{ij}$ là điểm tương hợp thô giữa nút $i$ và hàng xóm $j$; $\exp(x) = e^x$ luôn dương; $\sum$ là phép cộng tổng trên mọi hàng xóm $k \in \mathcal{N}(i) \cup \{i\}$ (hàng xóm kèm chính nút $i$).
+  \item \textbf{Chống rò rỉ dữ liệu (\emph{Data Leakage}):} Tuyệt đối không để thông tin của tập kiểm tra lọt vào quá trình chuẩn hóa hay chọn tham số.
+\end{itemize}
+\end{explainbox}
+\end{slidebox}
+
+% ==============================================================================
+% PHẦN 3: MẪU NGƯỜI NÓI 3 (MÀU CAM -- ĐẾN HẾT SLIDE CUỐI & CHUYỂN DEMO CODE)
+% ==============================================================================
+\pdfbookmark[1]{Phần 3: Thực nghiệm, Kết luận \& Cám ơn (Người nói 3)}{sec3}
+\section*{\sffamily\color{sp3orange} PHẦN 3: THỰC NGHIỆM, KẾT LUẬN \& CÁM ƠN (Mẫu Người nói 3 -- Màu cam)}
+
+\begin{slidebox}{sp3orange}{Slide 12 (Mục 5.1 \& 5.2): Kết quả thực nghiệm \& Đối sánh}{Người nói 3 \textbar{} $\sim$50 giây}
+\cue{Chỉ bảng đối sánh phía trên và thẻ ghi chú phía dưới}
+Em cảm ơn \textbf{Người nói 2}. Bảng phía trên so sánh trực tiếp Giải pháp cơ sở (Baseline), Giải pháp đối chứng (SOTA) và \textbf{Giải pháp đề xuất} (dòng tô xanh nổi bật) trên các tiêu chí định lượng và hiệu năng thực tế. Khi thuyết trình, đọc lần lượt từng con số nổi bật kèm mức chênh lệch phần trăm (\texttt{\%}) hoặc hệ số gấp bao nhiêu \texttt{lần}.
+\lead{Dẫn sang Slide 13}{Từ các con số thực nghiệm vừa rồi, nhóm xin đúc kết các kết luận chính, hạn chế và hướng phát triển ở Chương 6.}
+\begin{explainbox}{Slide 12}
+\begin{itemize}[leftmargin=1.3em,itemsep=1.1pt,topsep=1pt]
+  \item \textbf{Baseline vs. SOTA:} \emph{Baseline} là giải pháp nền cơ bản để làm mốc so sánh; \emph{SOTA (State-of-the-Art)} là phương pháp hiện đại mạnh nhất trước đó.
+  \item \textbf{Đơn vị đo trên bảng:} Ghi rõ thang đo (ví dụ thang $0 \to 1$ không đơn vị, tỷ lệ \texttt{\%}, hoặc thời gian chạy tính bằng giây \texttt{s}) để người nghe dễ đối chiếu.
+\end{itemize}
+\end{explainbox}
+\end{slidebox}
+
+\begin{slidebox}{sp3orange}{Slide 15: Trang Cám ơn \& Chuyển sang phần trình bày Code \quickbadge}{Người nói 3 \textbar{} $\sim$10 giây}
+Phần trình bày nội dung slide của nhóm em đến đây là hoàn tất. Em xin cám ơn quý Thầy/Cô và các bạn đã chú ý lắng nghe.
+\lead{Giới thiệu phần trình bày Code tiếp theo}{Để Thầy/Cô và các bạn thấy rõ hơn cách nhóm hiện thực mô hình và chạy ra toàn bộ kết quả vừa báo cáo, ngay sau đây em xin mời bạn \textbf{<Tên thành viên demo code>} sẽ thuyết trình tiếp theo chi tiết về phần \textbf{code} mà nhóm đã chạy ạ!}
+\begin{explainbox}{Slide 15}
+\begin{itemize}[leftmargin=1.3em,itemsep=1.1pt,topsep=1pt]
+  \item \textbf{Điểm nối sang phần Code:} Tóm tắt 3--4 khối chính sẽ mở trong sổ tay Jupyter / mã nguồn (nạp dữ liệu, định nghĩa kiến trúc mô hình, vòng lặp huấn luyện tái lập với \texttt{SEED}, và xuất kết quả đánh giá).
+\end{itemize}
+\end{explainbox}
+\end{slidebox}
+
+% ==============================================================================
+% PHỤ LỤC HỎI ĐÁP NHANH
+% ==============================================================================
+\pdfbookmark[1]{Gợi ý trả lời nhanh khi Hỏi đáp}{secqa}
+\section*{\sffamily\color{uitnavy} GỢI Ý TRẢ LỜI NHANH KHI HỎI ĐÁP (NGẮN GỌN, DỄ HIỂU)}
+
+\begin{tcolorbox}[breakable,colback=softbg,colframe=uitnavy!50,boxrule=0.6pt,arc=3pt,top=5pt,bottom=5pt,left=8pt,right=8pt,fontupper=\small\linespread{1.16}\selectfont,before upper={\justifying\setlength{\parindent}{0pt}}]
+  \begin{enumerate}[leftmargin=1.5em,itemsep=3.5pt]
+    \item \textbf{Câu hỏi 1 về dữ liệu / tiền xử lý?}\\
+    Trả lời ngắn gọn trong 2--3 câu kèm con số thực đo từ báo cáo gốc.
+    \item \textbf{Câu hỏi 2 về lựa chọn mô hình / hàm mất mát / độ đo?}\\
+    Nêu rõ lý do kỹ thuật dễ hiểu và dẫn chứng từ bảng thực nghiệm.
+    \item \textbf{Câu hỏi 3 về hạn chế còn tồn tại và hướng khắc phục?}\\
+    Thừa nhận khách quan giới hạn hiện tại và nêu thẳng hướng mở rộng cụ thể.
+  \end{enumerate}
+\end{tcolorbox}
+
+\end{document}

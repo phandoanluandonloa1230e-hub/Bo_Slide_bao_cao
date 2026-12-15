@@ -1,6 +1,6 @@
 # QUY TẮC BẮT BUỘC KHI TẠO SLIDE BÁO CÁO / BẢO VỆ (UIT)
 
-Repo này tích hợp sẵn các kỹ năng (`scientific-slides`, `slide-generation`) trong `.agents/skills/` và bộ quy chuẩn trình bày slide LaTeX Beamer dành cho sinh viên UIT tại `Quy_tac.md`. Khi người dùng yêu cầu tạo hoặc chỉnh sửa slide (`slides.tex`), Antigravity IDE **bắt buộc** đọc `.agents/skills/scientific-slides/SKILL.md` và `Quy_tac.md`, đồng thời tuân thủ tuyệt đối các quy tắc dưới đây:
+Repo này tích hợp sẵn các kỹ năng (`scientific-slides`, `slide-generation`) trong `.agents/skills/`, bộ quy chuẩn trình bày slide LaTeX Beamer tại `Quy_tac.md` và bộ quy chuẩn soạn kịch bản thuyết trình LaTeX (`xelatex`) tại `script.md`. Khi người dùng yêu cầu tạo/sửa slide (`slides.tex`), Antigravity IDE **bắt buộc** đọc `.agents/skills/scientific-slides/SKILL.md` và `Quy_tac.md`; khi yêu cầu tạo/sửa kịch bản thuyết trình (`script_thuyet_trinh.tex/.pdf/.md`), **bắt buộc** đọc và tuân thủ tuyệt đối `script.md`:
 
 ## 1. Quy tắc Hình thức & Thẩm mỹ (Bright Academic Theme)
 - **Khổ khung & Font (`pdflatex`):** `aspectratio=169`, `10pt`, `\usepackage[utf8]{inputenc}`, `\usepackage[T1,T5]{fontenc}`, `\usepackage{helvet}` (`\renewcommand{\familydefault}{\sfdefault}`). Dùng macro `\tOne{...}` (`{\fontencoding{T1}\selectfont ...}`) cho ký tự Latin đặc biệt ngoài bảng mã `T5`.

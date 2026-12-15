@@ -10,10 +10,13 @@ Bo_Slide_bao_cao/
 │   ├── scientific-slides/   # Skill thiết kế slide khoa học Beamer
 │   └── slide-generation/    # Skill chuyển đổi bài báo/khóa luận sang slide
 ├── figures/                 # Thư mục chứa hình ảnh/biểu đồ nhúng vào slide
-├── GEMINI.md                # Quy tắc bắt buộc cho AI Agent khi tạo/sửa slide
-├── Quy_tac.md               # Bộ quy chuẩn chi tiết Hình thức, Căn lề & Nội dung
+├── GEMINI.md                # Quy tắc bắt buộc cho AI Agent khi tạo/sửa slide & script
+├── Quy_tac.md               # Bộ quy chuẩn chi tiết Hình thức, Căn lề & Nội dung Slide
+├── script.md                # Bộ quy chuẩn soạn Kịch bản thuyết trình LaTeX (xelatex)
+├── script.tex               # Mẫu kịch bản thuyết trình LaTeX chuẩn 3 tầng (lời nói, dẫn dắt, giải thích)
+├── script.pdf               # Bản PDF mẫu kịch bản thuyết trình đã biên dịch sẵn
 ├── slides.tex               # Mẫu slide LaTeX Beamer 16:9 sáng đẹp, cân ô, căn đều 2 bên
-├── slides.pdf               # Bản PDF mẫu đã biên dịch sẵn
+├── slides.pdf               # Bản PDF mẫu slide đã biên dịch sẵn
 └── README.md
 ```
 
@@ -28,4 +31,9 @@ Bo_Slide_bao_cao/
    pdflatex -interaction=nonstopmode slides.tex
    pdflatex -interaction=nonstopmode slides.tex
    ```
-5. Đọc đầy đủ quy chuẩn trình bày hình thức, căn lề, bảng biểu, đồ thị và nội dung tại [Quy_tac.md](Quy_tac.md).
+5. **Biên dịch mẫu kịch bản thuyết trình (chạy 2 lượt `xelatex`):**
+   ```bash
+   xelatex -interaction=nonstopmode script.tex
+   xelatex -interaction=nonstopmode script.tex
+   ```
+6. Đọc đầy đủ quy chuẩn trình bày slide tại [Quy_tac.md](Quy_tac.md) và quy chuẩn soạn kịch bản thuyết trình LaTeX tại [script.md](script.md).
